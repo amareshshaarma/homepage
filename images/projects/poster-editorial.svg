@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 750" width="600" height="750">
+  <rect width="600" height="750" fill="#101216"/>
+  <rect x="36" y="36" width="528" height="678" fill="none" stroke="rgba(245,242,235,0.12)"/>
+  <text x="64" y="84" fill="#d4f50e" font-family="monospace" font-size="14" letter-spacing="3">4:5 · EDITORIAL POSTER</text>
+  <rect x="64" y="128" width="472" height="290" fill="#d4f50e"/>
+  <text x="92" y="264" fill="#080808" font-family="sans-serif" font-size="68" font-weight="900">VISUAL</text>
+  <text x="92" y="336" fill="#080808" font-family="sans-serif" font-size="68" font-weight="900">CRAFT.</text>
+  <rect x="64" y="454" width="472" height="1" fill="rgba(245,242,235,0.2)"/>
+  <text x="64" y="512" fill="#f5f2eb" font-family="sans-serif" font-size="24" font-weight="700">DESIGN &amp; ART DIRECTION</text>
+  <text x="64" y="556" fill="rgba(245,242,235,0.62)" font-family="monospace" font-size="14" letter-spacing="2">BRAND ASSETS · THUMBNAILS · KEY VISUALS</text>
+  <circle cx="496" cy="642" r="28" fill="none" stroke="#d4f50e" stroke-width="2"/>
+  <circle cx="496" cy="642" r="8" fill="#d4f50e"/>
+</svg>

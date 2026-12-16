@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
+  <rect width="800" height="450" fill="#080b0a"/>
+  <rect x="44" y="40" width="712" height="370" fill="none" stroke="rgba(245,242,235,0.1)" stroke-width="1"/>
+  <text x="68" y="72" fill="#d4f50e" font-family="monospace" font-size="14" letter-spacing="3">06 / CREATIVE AUTOMATION &amp; AGENTIC AI</text>
+  <!-- Node graph -->
+  <line x1="200" y1="230" x2="400" y2="165" stroke="#d4f50e" stroke-width="2"/>
+  <line x1="200" y1="230" x2="400" y2="295" stroke="#d4f50e" stroke-width="2"/>
+  <line x1="400" y1="165" x2="600" y2="230" stroke="#f5f2eb" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <line x1="400" y1="295" x2="600" y2="230" stroke="#d4f50e" stroke-width="2"/>
+  <rect x="118" y="196" width="144" height="68" rx="8" fill="#111614" stroke="#d4f50e" stroke-width="1.5"/>
+  <text x="190" y="235" text-anchor="middle" fill="#f5f2eb" font-family="monospace" font-size="14">BRIEF / API</text>
+  <rect x="328" y="131" width="144" height="68" rx="8" fill="#111614" stroke="rgba(245,242,235,0.35)"/>
+  <text x="400" y="170" text-anchor="middle" fill="#d4f50e" font-family="monospace" font-size="14">AGENT + MCP</text>
+  <rect x="328" y="261" width="144" height="68" rx="8" fill="#111614" stroke="rgba(245,242,235,0.35)"/>
+  <text x="400" y="300" text-anchor="middle" fill="#f5f2eb" font-family="monospace" font-size="14">RENDER PIPE</text>
+  <rect x="538" y="196" width="144" height="68" rx="8" fill="#d4f50e"/>
+  <text x="610" y="235" text-anchor="middle" fill="#080808" font-family="monospace" font-size="14" font-weight="700">DELIVERY</text>
+</svg>

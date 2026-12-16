@@ -1,19 +1,29 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
+
 <head>
-  <meta charset="UTF-8"/>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Works &#8212; Amaresh Sharma</title>
-  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;700;900&family=Syne:wght@400;500;700&display=swap" rel="stylesheet"/>
-  <link rel="stylesheet" href="style.css"/>
-  <link rel="stylesheet" href="works.css"/>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Selected Work &#8212; Amaresh Sharma</title>
+  <meta name="description"
+    content="A collection of ideas brought to life through storytelling, design, motion, and generative AI by Amaresh Sharma." />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;700;900&family=Syne:wght@400;500;700&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="works.css" />
 </head>
+
 <body>
-  <!-- NAV -->
+  <!-- 1. EXISTING HEADER & NAVIGATION -->
   <nav>
     <div class="nav-socials">
       <a href="index.html" class="nav-back" title="Back to Home">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+          stroke-linecap="round" stroke-linejoin="round">
+          <path d="M19 12H5" />
+          <path d="M12 19l-7-7 7-7" />
+        </svg>
       </a>
     </div>
     <div class="nav-logo">AMARESH SHARMA</div>
@@ -25,8 +35,9 @@
   <!-- NAV DRAWER -->
   <div class="nav-overlay" id="nav-overlay" onclick="closeNav()"></div>
   <div class="nav-drawer" id="nav-drawer">
-    <button class="nav-theme-toggle" onclick="toggleTheme()" aria-label="Toggle theme" title="Toggle theme">&#9728;</button>
-    <button class="nav-drawer-close" onclick="closeNav()">&#10005;</button>
+    <button class="nav-theme-toggle" onclick="toggleTheme()" aria-label="Toggle theme"
+      title="Toggle theme">&#9728;</button>
+    <button class="nav-drawer-close" onclick="closeNav()" aria-label="Close menu">&#10005;</button>
     <a href="index.html" onclick="closeNav()">Home</a>
     <a href="index.html#about" onclick="closeNav()">About</a>
     <a href="works.html" onclick="closeNav()">Work</a>
@@ -36,196 +47,183 @@
     <a href="contact.html" onclick="closeNav()">Contact</a>
   </div>
 
-  <div style="padding-top: 100px;">
-    <!-- SHOWCASE -->
-<section class="showcase" id="showcase">
+  <main class="works-shell">
 
-  <!-- â”€â”€ REELS â”€â”€ -->
-  <div class="showcase-block">
-    <div class="showcase-header">
-      <div>
-        <span class="sec-label">AI-powered</span>
-        <h2 class="sec-title">Reels <span class="ratio-badge">9:16</span></h2>
-        <p class="showcase-desc">Short-form content edits and motion graphics created for social media.</p>
-      </div>
-    </div>
-    <div class="slider-shell">
-      <div class="slider-arrows" id="reels-arrows">
-        <button class="arrow-btn" onclick="slide('reels',-1)" aria-label="Previous reel"><svg class="arrow-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 5 L8 12 L15 19"/></svg></button>
-        <button class="arrow-btn" onclick="slide('reels',1)" aria-label="Next reel"><svg class="arrow-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 5 L16 12 L9 19"/></svg></button>
-      </div>
-      <div class="slider-outer">
-        <div class="slider-track" id="reels-track">
-        <!-- Cards duplicated for infinite loop -->
-        <div class="reel-card">
-          <div class="reel-thumb" style="background:linear-gradient(160deg,#1a1a2e,#16213e)"><iframe class="portfolio-embed" src="https://www.instagram.com/reel/DRl4vOuCCdW/embed" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe>
-          </div>
-          <p class="card-title">Reel 1</p>
-        </div>
-        <div class="reel-card">
-          <div class="reel-thumb" style="background:linear-gradient(160deg,#1b2838,#2a475e)"><iframe class="portfolio-embed" src="https://www.instagram.com/reel/DPiYTl8iB8T/embed" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe>
-          </div>
-          <p class="card-title">Reel 2</p>
-        </div>
-        <div class="reel-card">
-          <div class="reel-thumb" style="background:linear-gradient(160deg,#2d1b3d,#4a2060)"><iframe class="portfolio-embed" src="https://www.instagram.com/reel/DRhMB5_D5q7/embed" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe>
-          </div>
-          <p class="card-title">Reel 3</p>
-        </div>
-        <div class="reel-card">
-          <div class="reel-thumb" style="background:linear-gradient(160deg,#1a2e1a,#2d5a2d)"><iframe class="portfolio-embed" src="https://drive.google.com/file/d/18bSgqkmZ3l6eqXTrH47I4e4-aTDeCWX5/view?usp=sharing/preview" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe>
-          </div>
-          <p class="card-title">Reel 4</p>
-        </div>
-        <div class="reel-card">
-          <div class="reel-thumb" style="background:linear-gradient(160deg,#2e1a1a,#5a2d2d)"><iframe class="portfolio-embed" src="https://www.instagram.com/reel/DLUeA9Hvam-/embed" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe>
-          </div>
-          <p class="card-title">Reel 5</p>
-        </div>
-        <div class="reel-card">
-          <div class="reel-thumb" style="background:linear-gradient(160deg,#1e2a1a,#3a5020)"><iframe class="portfolio-embed" src="https://www.instagram.com/reel/DNNpe03Proo/embed" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe>
-          </div>
-          <p class="card-title">Reel 6</p>
-        </div>
-        </div>
-      </div>
-    </div>
-    <div class="slider-dots" id="reels-dots"></div>
-  </div>
+    <!-- 2. SELECTED WORK INTRODUCTION -->
+    <section class="works-section works-intro" id="work-intro">
+      <span class="sec-label">MY CREATIVE PORTFOLIO</span>
+      <h1 class="works-hero-title">Selected Work.</h1>
+      <p class="works-intro-desc">A collection of ideas brought to life through storytelling, design, motion, and
+        generative AI.</p>
+    </section>
 
-  <!-- â”€â”€ AI VIDEO GENERATION â”€â”€ -->
-  <div class="showcase-block" id="ai-video-generation">
-    <div class="showcase-header">
-      <div>
-        <span class="sec-label">AI-powered</span>
-        <h2 class="sec-title">AI Video Generation <span class="ratio-badge">9:16</span></h2>
-        <p class="showcase-desc">AI-powered video generation using modern generative tools to create visuals, animations, and creative video content quickly and efficiently.</p>
+    <!-- 3. CREATIVE SHOWREEL -->
+    <section class="works-section works-showreel" id="showreel">
+      <div class="works-section-head">
+        <h2 class="sec-title">Creativity in Motion.</h2>
+        <p class="works-section-desc">A curated showcase of creative production, cinematic storytelling, motion design,
+          and AI-powered filmmaking.</p>
       </div>
+
+      <div class="intro-player" id="work-showreel-player"
+        data-video-src="Videos/Amaresh%20Sharma%20homepage.mp4">
+        <div class="intro-frame">
+          <div class="intro-poster" id="work-showreel-poster">
+            <img src="images/intro-thumb.jpg" alt="Amaresh Sharma — Creative Showreel Thumbnail" width="1280"
+              height="720" loading="lazy" />
+            <div class="intro-poster-overlay">
+              <button type="button" class="intro-play-btn" id="work-showreel-play" aria-label="Play creative showreel">
+                <svg viewBox="0 0 24 24" width="44" height="44" aria-hidden="true">
+                  <polygon points="8.2,5.5 18.8,12 8.2,18.5" fill="currentColor" stroke="currentColor"
+                    stroke-width="2" stroke-linejoin="round" />
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="intro-stage" id="work-showreel-stage" hidden></div>
+        </div>
+
+        <div class="intro-controls">
+          <span class="intro-status" id="work-showreel-status">16:9 Creative Showreel</span>
+          <div class="intro-control-actions">
+            <button type="button" class="intro-ctrl-btn" id="work-showreel-reset" hidden>Back to Poster</button>
+            <button type="button" class="intro-ctrl-btn" id="work-showreel-fs" aria-label="Toggle fullscreen">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3" />
+              </svg>
+              <span>Fullscreen</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. FEATURED PROJECTS (ASYMMETRICAL 65 / 35 EDITORIAL LAYOUT) -->
+    <section class="works-section works-featured" id="work-featured">
+      <div class="works-section-head">
+        <h2 class="sec-title">Featured Work.</h2>
+      </div>
+      <div class="featured-asymmetric">
+        <div class="featured-lead-col" id="featured-lead-slot"></div>
+        <div class="featured-side-col" id="featured-side-slot"></div>
+      </div>
+    </section>
+
+    <!-- 5. EXPLORE MY WORK & CATEGORY FILTERS -->
+    <section class="works-section works-explore" id="explore-work">
+      <div class="works-section-head">
+        <h2 class="sec-title">Explore My Work.</h2>
+      </div>
+
+      <div class="work-filters" role="tablist" aria-label="Filter projects by category">
+        <button type="button" class="work-filter-btn active" data-category="all">All Work</button>
+        <button type="button" class="work-filter-btn" data-category="ai-filmmaking">AI Filmmaking</button>
+        <button type="button" class="work-filter-btn" data-category="corporate">Corporate Films</button>
+        <button type="button" class="work-filter-btn" data-category="motion-design">Motion Design</button>
+        <button type="button" class="work-filter-btn" data-category="advertisements">Advertisements</button>
+        <button type="button" class="work-filter-btn" data-category="social-content">Social Content</button>
+        <button type="button" class="work-filter-btn" data-category="graphic-design">Graphic Design</button>
+        <button type="button" class="work-filter-btn" data-category="ai-localization">AI Localization</button>
+        <button type="button" class="work-filter-btn" data-category="ai-workflows">AI Workflows</button>
+      </div>
+
+      <!-- 6. LANDSCAPE VIDEO GALLERY (16:9) -->
+      <div class="gallery-group" id="gallery-landscape">
+        <div class="gallery-group-head">
+          <span class="gallery-group-label">Landscape Films &middot; 16:9</span>
+        </div>
+        <div class="grid-landscape" id="grid-landscape"></div>
+      </div>
+
+      <!-- 7. PORTRAIT VIDEO GALLERY (9:16) -->
+      <div class="gallery-group" id="gallery-portrait">
+        <div class="gallery-group-head">
+          <span class="gallery-group-label">Vertical Reels &middot; 9:16</span>
+        </div>
+        <div class="grid-portrait" id="grid-portrait"></div>
+      </div>
+
+      <!-- 8. SQUARE CONTENT & GRAPHIC DESIGN GALLERY -->
+      <div class="gallery-group-wrap" id="gallery-square-design-wrap">
+        <div class="gallery-group" id="gallery-square">
+          <div class="gallery-group-head">
+            <span class="gallery-group-label">Square Visuals &middot; 1:1</span>
+          </div>
+          <div class="grid-square" id="grid-square"></div>
+        </div>
+
+        <div class="gallery-group" id="gallery-design">
+          <div class="gallery-group-head">
+            <span class="gallery-group-label">Graphic Design &amp; Art Direction</span>
+          </div>
+          <div class="grid-design-editorial" id="grid-design"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. CONTACT CTA -->
+    <section class="cta works-cta" id="contact">
+      <div class="cta-body">
+        <h2 class="cta-h">Let's Create What's Next.</h2>
+        <p class="cta-desc">Bringing ideas to life through creativity, storytelling, and technology.</p>
+      </div>
+      <div class="cta-actions">
+        <a href="contact.html" class="cta-link">Get in Touch &rarr;</a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 10. EXISTING FOOTER -->
+  <footer>
+    <div class="foot-brand">
+      <div class="foot-name">AMARESH SHARMA</div>
+      <div class="foot-role">Creative Producer &middot; AI Video Specialist &middot; Visual Storyteller</div>
+      <p class="foot-desc">Combining creativity, technology, and storytelling to bring ideas to life.</p>
     </div>
-    <div class="slider-shell">
-      <div class="slider-arrows" id="ai-arrows">
-        <button class="arrow-btn" onclick="slide('ai',-1)" aria-label="Previous AI reel"><svg class="arrow-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 5 L8 12 L15 19"/></svg></button>
-        <button class="arrow-btn" onclick="slide('ai',1)" aria-label="Next AI reel"><svg class="arrow-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 5 L16 12 L9 19"/></svg></button>
+    <div class="foot-meta">
+      <div class="foot-links">
+        <a href="index.html">Home</a>
+        <a href="https://www.instagram.com/amareshskills/" target="_blank" rel="noopener noreferrer">Instagram</a>
+        <a href="https://www.youtube.com/@captainamaresh" target="_blank" rel="noopener noreferrer">YouTube</a>
+        <a href="https://www.linkedin.com/in/amareshsharma/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="shop.html">Shop</a>
+        <a href="contact.html">Contact</a>
       </div>
-      <div class="slider-outer">
-        <div class="slider-track" id="ai-track">
-        <div class="reel-card">
-          <div class="reel-thumb" style="background:linear-gradient(160deg,#1a1a2e,#16213e)"><iframe class="portfolio-embed" src="https://www.instagram.com/reel/DRl4vOuCCdW/embed" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe>
-          </div>
-          <p class="card-title">AI Cinematic Prompt Film</p>
-        </div>
-        <div class="reel-card">
-          <div class="reel-thumb" style="background:linear-gradient(160deg,#1b2838,#2a475e)"><iframe class="portfolio-embed" src="https://www.instagram.com/reel/DPiYTl8iB8T/embed" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe>
-          </div>
-          <p class="card-title">AI Brand Concept Reel</p>
-        </div>
-        <div class="reel-card">
-          <div class="reel-thumb" style="background:linear-gradient(160deg,#2d1b3d,#4a2060)"><iframe class="portfolio-embed" src="https://www.instagram.com/reel/DRhMB5_D5q7/embed" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe>
-          </div>
-          <p class="card-title">AI Motion Typography</p>
-        </div>
-        <div class="reel-card">
-          <div class="reel-thumb" style="background:linear-gradient(160deg,#1a2e1a,#2d5a2d)"><iframe class="portfolio-embed" src="https://www.instagram.com/reel/DMIEj52vPYh/embed" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe>
-          </div>
-          <p class="card-title">AI Product Visualization</p>
-        </div>
-        <div class="reel-card">
-          <div class="reel-thumb" style="background:linear-gradient(160deg,#2e1a1a,#5a2d2d)"><iframe class="portfolio-embed" src="https://www.instagram.com/reel/DLUeA9Hvam-/embed" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe>
-          </div>
-          <p class="card-title">AI Event Teaser Cut</p>
-        </div>
-        <div class="reel-card">
-          <div class="reel-thumb" style="background:linear-gradient(160deg,#1e2a1a,#3a5020)"><iframe class="portfolio-embed" src="https://www.instagram.com/reel/DNNpe03Proo/embed" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe>
-          </div>
-          <p class="card-title">AI VFX Breakdown</p>
-        </div>
-        </div>
-      </div>
+      <div class="foot-copy">&copy; 2026 &#8212; All Rights Reserved</div>
     </div>
-    <div class="slider-dots" id="ai-dots"></div>
-  </div>
-  <!-- â”€â”€ YOUTUBE â”€â”€ -->
-  <div class="showcase-block yt-block">
-    <div class="showcase-header">
-      <div>
-        <span class="sec-label">Long-form</span>
-        <h2 class="sec-title">YouTube <span class="ratio-badge">16:9</span></h2>
-        <p class="showcase-desc">Long-form video edits including YouTube content and storytelling edits.</p>
-      </div>
+  </footer>
+
+  <!-- PROJECT PLAYBACK & DETAIL MODAL -->
+  <div class="site-modal work-detail-modal" id="work-project-modal" hidden role="dialog" aria-modal="true"
+    aria-labelledby="work-modal-title">
+    <div class="site-modal-backdrop" onclick="closeWorkProject()"></div>
+    <div class="site-modal-panel work-detail-panel">
+      <button type="button" class="site-modal-close" onclick="closeWorkProject()"
+        aria-label="Close project">&#10005;</button>
+      <div id="work-detail-content"></div>
     </div>
-    <div class="slider-shell">
-      <div class="slider-arrows" id="yt-arrows">
-        <button class="arrow-btn" onclick="slide('yt',-1)" aria-label="Previous video"><svg class="arrow-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 5 L8 12 L15 19"/></svg></button>
-        <button class="arrow-btn" onclick="slide('yt',1)" aria-label="Next video"><svg class="arrow-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 5 L16 12 L9 19"/></svg></button>
-      </div>
-      <div class="slider-outer">
-        <div class="slider-track" id="yt-track">
-        <div class="yt-card">
-          <div class="yt-thumb" style="background:linear-gradient(135deg,#0f1923,#1a3040)"><iframe class="portfolio-embed" src="https://drive.google.com/file/d/1NtwN1hWp0Od_P8IbBXbVs0qtuuvrE2Cl/preview" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe>
-            <div class="yt-bar"></div>
-          </div>
-          <p class="card-title">Documentary Edit &#8212; The Journey</p>
-        </div>
-        <div class="yt-card">
-          <div class="yt-thumb" style="background:linear-gradient(135deg,#1a1a0f,#3a3010)"><iframe class="portfolio-embed" src="https://drive.google.com/file/d/1NtwN1hWp0Od_P8IbBXbVs0qtuuvrE2Cl/preview" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe>
-            <div class="yt-bar"></div>
-          </div>
-          <p class="card-title">Brand Story Film</p>
-        </div>
-        <div class="yt-card">
-          <div class="yt-thumb" style="background:linear-gradient(135deg,#1a0f1a,#340030)"><iframe class="portfolio-embed" src="https://drive.google.com/file/d/1IQuMDhsI2YdkvLrpyWg4IkO5_hyNBbQh/preview" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe>
-            <div class="yt-bar"></div>
-          </div>
-          <p class="card-title">Tech Review Edit</p>
-        </div>
-        <div class="yt-card">
-          <div class="yt-thumb" style="background:linear-gradient(135deg,#0f1a0f,#1a3820)"><iframe class="portfolio-embed" src="https://drive.google.com/file/d/1JsnZTONkJmi4RIGXKJuheStyE02neARx/preview" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe>
-            <div class="yt-bar"></div>
-          </div>
-          <p class="card-title">Travel Vlog Cinematic</p>
-        </div>
-        <div class="yt-card">
-          <div class="yt-thumb" style="background:linear-gradient(135deg,#1a100f,#382018)"><iframe class="portfolio-embed" src="https://drive.google.com/file/d/1gx25MkEQBSAN6IsVEDlKXGbiAdWEG-Xu/preview" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe>
-            <div class="yt-bar"></div>
-          </div>
-          <p class="card-title">Motivational Montage</p>
-        </div>
-        <div class="yt-card">
-          <div class="yt-thumb" style="background:linear-gradient(135deg,#0a0a1a,#10103a)"><iframe class="portfolio-embed" src="https://drive.google.com/file/d/1MesLxCWcbiDvdhsTUIxrO47akzvmCDyX/preview" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe>
-            <div class="yt-bar"></div>
-          </div>
-          <p class="card-title">Podcast Edit &#8212; Full Episode</p>
-        </div>
-        </div>
-      </div>
-    </div>
-    <div class="slider-dots" id="yt-dots"></div>
   </div>
 
-</section>
+  <!-- IMAGE LIGHTBOX -->
+  <div class="work-lightbox" id="work-lightbox" hidden role="dialog" aria-modal="true" aria-label="Image viewer">
+    <div class="work-lightbox-backdrop" onclick="closeLightbox()"></div>
+    <button type="button" class="work-lightbox-close" onclick="closeLightbox()"
+      aria-label="Close image viewer">&#10005;</button>
+    <button type="button" class="work-lightbox-nav work-lightbox-prev" onclick="stepLightbox(-1)"
+      aria-label="Previous image">&#8592;</button>
+    <figure class="work-lightbox-figure">
+      <img id="lightbox-img" src="" alt="" />
+      <figcaption id="lightbox-caption"></figcaption>
+    </figure>
+    <button type="button" class="work-lightbox-nav work-lightbox-next" onclick="stepLightbox(1)"
+      aria-label="Next image">&#8594;</button>
   </div>
+
   <script src="script.js"></script>
   <script src="works.js"></script>
 </body>
+
 </html>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-

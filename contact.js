@@ -32,9 +32,10 @@ function handleSubmit() {
   });
 }
 
-// Allow Enter to submit (except in textarea)
+// Allow Enter to submit from text/email inputs
 document.addEventListener('keydown', e => {
-  if (e.key === 'Enter' && e.target.tagName !== 'TEXTAREA' && e.target.tagName !== 'SELECT') {
+  if (e.key === 'Enter' && e.target.matches('#name, #email')) {
+    e.preventDefault();
     handleSubmit();
   }
 });

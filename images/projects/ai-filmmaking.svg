@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
+  <defs>
+    <radialGradient id="g2" cx="50%" cy="45%" r="60%">
+      <stop offset="0%" stop-color="#d4f50e" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#080808" stop-opacity="1"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="450" fill="#080808"/>
+  <rect width="800" height="450" fill="url(#g2)"/>
+  <rect x="44" y="40" width="712" height="370" fill="none" stroke="rgba(245,242,235,0.1)" stroke-width="1"/>
+  <text x="68" y="72" fill="#d4f50e" font-family="monospace" font-size="14" letter-spacing="3">02 / AI FILMMAKING &amp; GENERATIVE VIDEO</text>
+  <g transform="translate(400,235)">
+    <circle r="115" fill="none" stroke="#d4f50e" stroke-width="1.5" stroke-dasharray="6 6" opacity="0.6"/>
+    <circle r="82" fill="rgba(212,245,14,0.08)" stroke="rgba(245,242,235,0.35)" stroke-width="1"/>
+    <path d="M0,-44 L10,-10 L44,0 L10,10 L0,44 L-10,10 L-44,0 L-10,-10 Z" fill="#d4f50e"/>
+  </g>
+  <text x="68" y="388" fill="rgba(245,242,235,0.65)" font-family="monospace" font-size="13" letter-spacing="2">PROMPT → KEYFRAME → CONSISTENT MOTION → GRADE</text>
+</svg>

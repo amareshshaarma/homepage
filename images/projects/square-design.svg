@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600">
+  <rect width="600" height="600" fill="#0c0c0c"/>
+  <rect x="36" y="36" width="528" height="528" fill="none" stroke="rgba(245,242,235,0.12)"/>
+  <text x="58" y="76" fill="#d4f50e" font-family="monospace" font-size="14" letter-spacing="3">1:1 · VISUAL SYSTEM</text>
+  <rect x="58" y="114" width="220" height="220" fill="#d4f50e"/>
+  <text x="168" y="254" text-anchor="middle" fill="#080808" font-family="sans-serif" font-size="88" font-weight="900">Aa</text>
+  <rect x="302" y="114" width="240" height="100" fill="rgba(245,242,235,0.04)" stroke="rgba(245,242,235,0.2)"/>
+  <circle cx="352" cy="164" r="22" fill="#d4f50e"/>
+  <circle cx="412" cy="164" r="22" fill="#f5f2eb"/>
+  <circle cx="472" cy="164" r="22" fill="#32363e"/>
+  <rect x="302" y="234" width="240" height="100" fill="rgba(245,242,235,0.04)" stroke="rgba(245,242,235,0.2)"/>
+  <rect x="326" y="264" width="160" height="14" fill="#f5f2eb"/>
+  <rect x="326" y="292" width="110" height="10" fill="#d4f50e"/>
+  <rect x="58" y="368" width="484" height="140" fill="rgba(245,242,235,0.03)" stroke="rgba(245,242,235,0.14)"/>
+  <text x="82" y="424" fill="#f5f2eb" font-family="sans-serif" font-size="22" font-weight="700">CAMPAIGN GRID</text>
+  <text x="82" y="460" fill="rgba(245,242,235,0.55)" font-family="monospace" font-size="14" letter-spacing="2">TYPOGRAPHY · COLOR · COMPOSITION</text>
+</svg>

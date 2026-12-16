@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 450 800" width="450" height="800">
+  <defs>
+    <radialGradient id="pAiBg" cx="50%" cy="42%" r="60%">
+      <stop offset="0%" stop-color="#d4f50e" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#080808" stop-opacity="1"/>
+    </radialGradient>
+  </defs>
+  <rect width="450" height="800" fill="#080808"/>
+  <rect width="450" height="800" fill="url(#pAiBg)"/>
+  <rect x="28" y="32" width="394" height="736" fill="none" stroke="rgba(245,242,235,0.12)"/>
+  <text x="48" y="72" fill="#d4f50e" font-family="monospace" font-size="13" letter-spacing="2.5">9:16 · AI FILMMAKING</text>
+  <g transform="translate(225,380)">
+    <circle r="118" fill="none" stroke="#d4f50e" stroke-width="1.5" stroke-dasharray="6 6" opacity="0.65"/>
+    <circle r="80" fill="rgba(212,245,14,0.08)" stroke="rgba(245,242,235,0.3)" stroke-width="1"/>
+    <path d="M0,-42 L9,-9 L42,0 L9,9 L0,42 L-9,9 L-42,0 L-9,-9 Z" fill="#d4f50e"/>
+  </g>
+  <line x1="48" y1="680" x2="402" y2="680" stroke="rgba(245,242,235,0.14)"/>
+  <text x="48" y="720" fill="rgba(245,242,235,0.72)" font-family="monospace" font-size="12" letter-spacing="2">GENERATIVE VISUAL SEQUENCE</text>
+</svg>

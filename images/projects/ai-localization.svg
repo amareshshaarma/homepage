@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
+  <rect width="800" height="450" fill="#090c10"/>
+  <rect x="44" y="40" width="712" height="370" fill="none" stroke="rgba(245,242,235,0.1)" stroke-width="1"/>
+  <text x="68" y="72" fill="#d4f50e" font-family="monospace" font-size="14" letter-spacing="3">05 / AI LOCALIZATION &amp; VOICE PRODUCTION</text>
+  <!-- Voice waveform bars -->
+  <g fill="#d4f50e">
+    <rect x="110" y="210" width="14" height="50" rx="7"/>
+    <rect x="142" y="175" width="14" height="120" rx="7"/>
+    <rect x="174" y="150" width="14" height="170" rx="7"/>
+    <rect x="206" y="190" width="14" height="90" rx="7"/>
+    <rect x="238" y="135" width="14" height="200" rx="7"/>
+    <rect x="270" y="170" width="14" height="130" rx="7"/>
+    <rect x="302" y="195" width="14" height="80" rx="7"/>
+  </g>
+  <!-- Language badges -->
+  <g font-family="sans-serif" font-weight="700" font-size="16">
+    <rect x="400" y="155" width="90" height="42" rx="6" fill="rgba(212,245,14,0.16)" stroke="#d4f50e"/>
+    <text x="445" y="182" text-anchor="middle" fill="#d4f50e">EN</text>
+    <rect x="510" y="155" width="90" height="42" rx="6" fill="rgba(245,242,235,0.06)" stroke="rgba(245,242,235,0.3)"/>
+    <text x="555" y="182" text-anchor="middle" fill="#f5f2eb">HI</text>
+    <rect x="620" y="155" width="90" height="42" rx="6" fill="rgba(245,242,235,0.06)" stroke="rgba(245,242,235,0.3)"/>
+    <text x="665" y="182" text-anchor="middle" fill="#f5f2eb">ES</text>
+    <rect x="400" y="220" width="310" height="82" rx="8" fill="rgba(245,242,235,0.04)" stroke="rgba(245,242,235,0.16)"/>
+    <text x="424" y="256" fill="#f5f2eb" font-size="14">VOICE CLONING · LIP-SYNC</text>
+    <text x="424" y="280" fill="#d4f50e" font-size="13" font-family="monospace">MULTILINGUAL DUBBING ENGINE</text>
+  </g>
+</svg>

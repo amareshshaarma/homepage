@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
+  <rect width="800" height="450" fill="#0b0b0f"/>
+  <rect x="44" y="40" width="712" height="370" fill="none" stroke="rgba(245,242,235,0.1)" stroke-width="1"/>
+  <text x="68" y="72" fill="#d4f50e" font-family="monospace" font-size="14" letter-spacing="3">03 / MOTION GRAPHICS &amp; EXPLAINERS</text>
+  <!-- Keyframe bezier path -->
+  <path d="M 110 310 C 240 120, 420 360, 690 155" fill="none" stroke="#d4f50e" stroke-width="3"/>
+  <path d="M 110 310 L 240 120 M 420 360 L 690 155" stroke="rgba(245,242,235,0.28)" stroke-width="1.5" stroke-dasharray="5 5"/>
+  <rect x="102" y="302" width="16" height="16" transform="rotate(45 110 310)" fill="#d4f50e"/>
+  <rect x="392" y="220" width="18" height="18" transform="rotate(45 401 229)" fill="#f5f2eb"/>
+  <rect x="682" y="147" width="16" height="16" transform="rotate(45 690 155)" fill="#d4f50e"/>
+  <circle cx="240" cy="120" r="7" fill="#0b0b0f" stroke="#d4f50e" stroke-width="2"/>
+  <circle cx="420" cy="360" r="7" fill="#0b0b0f" stroke="#d4f50e" stroke-width="2"/>
+  <text x="68" y="388" fill="rgba(245,242,235,0.65)" font-family="monospace" font-size="13" letter-spacing="2">KINETIC TYPOGRAPHY · SAAS EXPLAINERS · INFOGRAPHICS</text>
+</svg>
