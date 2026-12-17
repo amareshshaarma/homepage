@@ -139,43 +139,9 @@ function initProjectFilters() {
   });
 }
 
-// -- PROJECT PREVIEW MODAL --
-function openProjectModal(title, category, embedUrl, description) {
-  const modal = document.getElementById('project-modal');
-  const catEl = document.getElementById('project-modal-cat');
-  const titleEl = document.getElementById('project-modal-title');
-  const frameEl = document.getElementById('project-modal-frame');
-  const descEl = document.getElementById('project-modal-desc');
-  if (!modal || !frameEl) return;
-
-  if (catEl) catEl.textContent = category;
-  if (titleEl) titleEl.textContent = title;
-  if (descEl) descEl.textContent = description;
-
-  frameEl.innerHTML = '';
-  const iframe = document.createElement('iframe');
-  iframe.src = embedUrl;
-  iframe.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
-  iframe.allowFullscreen = true;
-  iframe.title = title;
-  frameEl.appendChild(iframe);
-
-  modal.hidden = false;
-  document.body.style.overflow = 'hidden';
-}
-
-function closeProjectModal() {
-  const modal = document.getElementById('project-modal');
-  const frameEl = document.getElementById('project-modal-frame');
-  if (frameEl) frameEl.innerHTML = '';
-  if (modal) modal.hidden = true;
-  document.body.style.overflow = '';
-}
-
 document.addEventListener('keydown', e => {
   if (e.key === 'Escape') {
     closeNav();
-    closeProjectModal();
   }
 });
 
