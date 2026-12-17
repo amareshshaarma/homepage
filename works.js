@@ -93,9 +93,8 @@ const PROJECTS_DATA = [
         code: 'EN',
         name: 'English (Original)',
         notes: 'Source narrative timing, speaker cadence reference, and clean dialogue stem.',
-        embedType: 'video',
-        src: 'Videos/Amaresh%20Sharma%20homepage.mp4',
-        poster: 'images/projects/ai-localization.svg'
+        embedType: 'image',
+        src: 'images/projects/ai-localization.svg'
       },
       {
         code: 'HI',
@@ -699,6 +698,7 @@ function initWorkShowreel() {
   function playShowreel() {
     closeWorkProject();
     const src = player.dataset.videoSrc;
+    const embedSrc = player.dataset.embedSrc;
     stage.innerHTML = '';
     if (src) {
       const video = document.createElement('video');
@@ -712,6 +712,13 @@ function initWorkShowreel() {
       });
       stage.appendChild(video);
       video.play().catch(() => {});
+    } else if (embedSrc) {
+      const iframe = document.createElement('iframe');
+      iframe.src = embedSrc;
+      iframe.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+      iframe.allowFullscreen = true;
+      iframe.title = 'Amaresh Sharma Creative Showreel';
+      stage.appendChild(iframe);
     }
     poster.hidden = true;
     stage.hidden = false;
