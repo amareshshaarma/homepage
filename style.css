@@ -1154,8 +1154,7 @@ html[data-theme="light"] .btn-outline::after {
   font-size: 0.86rem;
   line-height: 1.65;
   color: var(--text-soft);
-  margin-bottom: 20px;
-  flex: 1;
+  margin-bottom: 0;
 }
 
 .project-actions {
