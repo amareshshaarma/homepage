@@ -1,22 +1,50 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
   <defs>
-    <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#10151c"/>
-      <stop offset="100%" stop-color="#080808"/>
+    <linearGradient id="corpBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f141b"/>
+      <stop offset="100%" stop-color="#07080a"/>
     </linearGradient>
+    <radialGradient id="corpGlow" cx="76%" cy="28%" r="52%">
+      <stop offset="0%" stop-color="#d4f50e" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#d4f50e" stop-opacity="0"/>
+    </radialGradient>
   </defs>
-  <rect width="800" height="450" fill="url(#g1)"/>
-  <circle cx="620" cy="110" r="180" fill="#d4f50e" opacity="0.08"/>
+  <rect width="800" height="450" fill="url(#corpBg)"/>
+  <rect width="800" height="450" fill="url(#corpGlow)"/>
   <rect x="44" y="40" width="712" height="370" fill="none" stroke="rgba(245,242,235,0.1)" stroke-width="1"/>
   <line x1="44" y1="92" x2="756" y2="92" stroke="rgba(245,242,235,0.08)" stroke-width="1"/>
-  <text x="68" y="72" fill="#d4f50e" font-family="monospace" font-size="14" letter-spacing="3">01 / CORPORATE &amp; EMPLOYER BRANDING</text>
-  <rect x="68" y="132" width="380" height="200" rx="8" fill="#161b22" stroke="rgba(212,245,14,0.35)" stroke-width="1.5"/>
-  <polygon points="236,204 236,260 286,232" fill="#d4f50e"/>
-  <rect x="480" y="144" width="244" height="16" rx="3" fill="rgba(245,242,235,0.85)"/>
-  <rect x="480" y="176" width="196" height="12" rx="3" fill="rgba(245,242,235,0.3)"/>
-  <rect x="480" y="200" width="224" height="12" rx="3" fill="rgba(245,242,235,0.2)"/>
-  <rect x="480" y="244" width="110" height="36" rx="4" fill="rgba(212,245,14,0.14)" stroke="#d4f50e" stroke-width="1"/>
-  <text x="535" y="267" text-anchor="middle" fill="#d4f50e" font-family="sans-serif" font-size="12" font-weight="700">16:9 FILM</text>
-  <rect x="68" y="362" width="664" height="22" rx="4" fill="rgba(255,255,255,0.04)"/>
-  <rect x="68" y="362" width="440" height="22" rx="4" fill="rgba(212,245,14,0.25)"/>
+  <text x="68" y="72" fill="#d4f50e" font-family="monospace" font-size="14" letter-spacing="3">01 / CORPORATE FILMS &amp; CULTURE</text>
+
+  <!-- Camera framing guides (left visual frame, zero play button) -->
+  <rect x="68" y="124" width="380" height="214" rx="8" fill="#12171e" stroke="rgba(245,242,235,0.14)" stroke-width="1.2"/>
+  <path d="M 92 160 L 92 146 L 114 146 M 424 160 L 424 146 L 402 146 M 92 302 L 92 316 L 114 316 M 424 302 L 424 316 L 402 316" fill="none" stroke="#d4f50e" stroke-width="1.8"/>
+  <circle cx="102" cy="176" r="4" fill="#d4f50e"/>
+  <text x="114" y="180" fill="rgba(245,242,235,0.72)" font-family="monospace" font-size="11" letter-spacing="2">REC · MULTI-CAM</text>
+  <line x1="258" y1="196" x2="258" y2="270" stroke="rgba(245,242,235,0.14)" stroke-width="1" stroke-dasharray="4 4"/>
+  <line x1="220" y1="233" x2="296" y2="233" stroke="rgba(245,242,235,0.14)" stroke-width="1" stroke-dasharray="4 4"/>
+
+  <!-- Narrative editorial blocks & waveform meters -->
+  <rect x="478" y="128" width="246" height="12" rx="3" fill="rgba(245,242,235,0.85)"/>
+  <rect x="478" y="156" width="188" height="10" rx="3" fill="rgba(245,242,235,0.28)"/>
+  <rect x="478" y="178" width="214" height="10" rx="3" fill="rgba(245,242,235,0.18)"/>
+
+  <!-- Audio dialogue waveform stems -->
+  <g fill="#d4f50e" opacity="0.85">
+    <rect x="478" y="230" width="8" height="24" rx="4"/>
+    <rect x="494" y="218" width="8" height="48" rx="4"/>
+    <rect x="510" y="224" width="8" height="36" rx="4"/>
+    <rect x="526" y="212" width="8" height="60" rx="4"/>
+    <rect x="542" y="222" width="8" height="40" rx="4"/>
+    <rect x="558" y="228" width="8" height="28" rx="4"/>
+    <rect x="574" y="216" width="8" height="52" rx="4"/>
+    <rect x="590" y="226" width="8" height="32" rx="4"/>
+  </g>
+  <rect x="618" y="224" width="106" height="34" rx="4" fill="rgba(212,245,14,0.12)" stroke="#d4f50e" stroke-width="1"/>
+  <text x="671" y="246" text-anchor="middle" fill="#d4f50e" font-family="sans-serif" font-size="11.5" font-weight="700">16:9 MASTER</text>
+
+  <!-- Timeline tracks -->
+  <rect x="68" y="362" width="664" height="10" rx="3" fill="rgba(255,255,255,0.06)"/>
+  <rect x="68" y="362" width="380" height="10" rx="3" fill="rgba(212,245,14,0.38)"/>
+  <rect x="68" y="378" width="664" height="8" rx="3" fill="rgba(255,255,255,0.04)"/>
+  <rect x="190" y="378" width="310" height="8" rx="3" fill="rgba(245,242,235,0.22)"/>
 </svg>

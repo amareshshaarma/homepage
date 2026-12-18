@@ -11,6 +11,62 @@ const CATEGORY_LABELS = {
   'ai-workflows': 'AI Workflows'
 };
 
+const AI_STORY_TOOLS = [
+  'Claude',
+  'ChatGPT',
+  'Google Flow',
+  'Magnific',
+  'HeyGen',
+  'Higgsfield',
+  'Adobe Premiere Pro'
+];
+
+const FEATURED_PROJECT_IDS = new Set([
+  'corporate-brand-film',
+  'tech-review-edit',
+  'multilingual-ai-video',
+  'agentic-creative-pipeline',
+  'motivational-montage',
+  'graphic-design-collection'
+]);
+
+function buildDriveVideo({
+  id,
+  group,
+  format,
+  title,
+  primaryCategory,
+  categories,
+  thumbnail,
+  driveId,
+  overview,
+  howMade,
+  tools,
+  deliverables
+}) {
+  const defaultTools = id.startsWith('frnd-story-') ? AI_STORY_TOOLS : undefined;
+  return {
+    id,
+    group,
+    format,
+    isVideo: true,
+    title,
+    primaryCategory,
+    categories,
+    thumbnail,
+    mediaType: 'iframe',
+    embedUrl: `https://drive.google.com/file/d/${driveId}/preview`,
+    overview,
+    ...(howMade ? { howMade } : {}),
+    ...((tools || defaultTools) ? { tools: tools || defaultTools } : {}),
+    ...(deliverables ? { deliverables } : {})
+  };
+}
+
+function buildDriveReel(opts) {
+  return buildDriveVideo({ ...opts, group: 'portrait', format: '9:16' });
+}
+
 const PROJECTS_DATA = [
   // -- 16:9 LANDSCAPE PROJECTS --
   {
@@ -19,18 +75,17 @@ const PROJECTS_DATA = [
     group: 'landscape',
     format: '16:9',
     isVideo: true,
-    title: 'Corporate Brand Film',
+    title: 'Corporate Talks',
     primaryCategory: 'Corporate Films',
     categories: ['corporate'],
-    productionMethod: 'Hybrid Production',
     projectType: 'Professional Work',
     year: '2025',
     role: 'Creative Producer & Lead Editor',
     thumbnail: 'images/projects/corporate-film.svg',
     mediaType: 'iframe',
-    embedUrl: 'https://drive.google.com/file/d/1NtwN1hWp0Od_P8IbBXbVs0qtuuvrE2Cl/preview',
-    overview: 'A narrative-driven corporate brand and culture film structured to communicate organizational vision, team identity, and stakeholder trust.',
-    objective: 'Deliver a clear, emotionally grounded brand film suitable for employer branding, onboarding, and executive communication.',
+    embedUrl: 'https://drive.google.com/file/d/1S9pzt-Z9y8ZJbRWJXAs1MPVszsJoDbD6/preview',
+    overview: 'A narrative-driven corporate conversation and culture episode structured to communicate team voices, leadership perspective, and workplace identity.',
+    objective: 'Deliver an engaging, polished corporate talk format suitable for employer branding and internal/external communication.',
     contribution: 'Handled narrative structuring, pacing, B-roll assembly, color grading, sound mixing, and finishing.',
     approach: 'Balanced authentic documentary-style moments with clean title cards, rhythmic music cues, and calibrated color tone.',
     breakdown: {
@@ -53,24 +108,18 @@ const PROJECTS_DATA = [
     title: 'Motion & Tech Breakdown',
     primaryCategory: 'Motion Design',
     categories: ['motion-design', 'social-content'],
-    productionMethod: 'Manual Production',
     projectType: 'Client Work',
     year: '2025',
     role: 'Lead Video Editor & Motion Designer',
-    thumbnail: 'images/projects/motion-explainer.svg',
+    thumbnail: 'images/projects/frnd-product-motion-thumb.png',
     mediaType: 'iframe',
-    embedUrl: 'https://drive.google.com/file/d/1IQuMDhsI2YdkvLrpyWg4IkO5_hyNBbQh/preview',
-    overview: 'A structured long-form edit balancing informative narrative pacing, animated spec callouts, and clean product B-roll.',
-    objective: 'Sustain high viewer retention across a technical breakdown with crisp visual cues and balanced audio clarity.',
-    contribution: 'A-roll tightening, B-roll pacing, animated callout graphics, sound effects, and color correction.',
-    approach: 'Anchored technical explanations with subtle kinetic motion callouts and measured pacing shifts.',
-    breakdown: {
-      manual: 'Long-form storytelling edit, animated UI/spec callouts, and audio sweetening.'
-    },
-    tools: ['Adobe Premiere Pro', 'After Effects', 'DaVinci Resolve'],
+    embedUrl: 'https://drive.google.com/file/d/1Br-awTtC6gJ7vb7kiBPRbg0vdR0zQChd/preview',
+    overview: 'A 16:9 product motion explainer for the FRND social discovery app, showcasing Private Training Rooms, regional language audio/video call rooms (Hindi, English, Telugu), and room types including Training Room, Loveskool by FRND, and FRND Chat.',
+    howMade: 'Built phone UI mockups in Figma, animated floating profile call cards and multi-room screen transitions with sculpted speed graphs and kinetic typography in Adobe After Effects, and mixed SFX & music cues in Adobe Premiere Pro.',
+    tools: ['Adobe After Effects', 'Adobe Premiere Pro', 'Figma'],
     deliverables: [
-      '16:9 YouTube master video',
-      'Custom animated callout pack'
+      '16:9 1080p product motion explainer',
+      'Custom product thumbnail artwork'
     ]
   },
   {
@@ -82,47 +131,58 @@ const PROJECTS_DATA = [
     title: 'Multilingual AI Video',
     primaryCategory: 'AI Localization',
     categories: ['ai-localization', 'ai-filmmaking'],
-    productionMethod: 'Hybrid Production',
     projectType: 'Experimental Project',
+    duration: '02:19',
+    playerFormat: '9:16 · 6 Languages',
     year: '2026',
     role: 'AI Localization & Audio-Visual Producer',
-    thumbnail: 'images/projects/ai-localization.svg',
+    featuredThumbnail: 'images/projects/ai-localization.svg',
+    thumbnail: 'images/thumbs/multilingual-spiderman.jpg',
     mediaType: 'localization',
     languages: [
       {
         code: 'EN',
-        name: 'English (Original)',
-        notes: 'Source narrative timing, speaker cadence reference, and clean dialogue stem.',
-        embedType: 'image',
-        src: 'images/projects/ai-localization.svg'
+        name: 'English',
+        notes: 'English localized dub matching the 8,352-frame (60 fps) master timeline.',
+        src: 'Videos/localized/en.mp4'
       },
       {
         code: 'HI',
-        name: 'Hindi (AI Dub)',
-        notes: 'Script-adapted Hindi translation preserving natural pacing and vocal tone.',
-        embedType: 'image',
-        src: 'images/projects/ai-localization.svg'
+        name: 'Hindi (Original)',
+        notes: 'Verified original Hindi dialogue track, speaker cadence reference, and clean timing anchor.',
+        src: 'Videos/localized/hi.mp4'
       },
       {
-        code: 'ES',
-        name: 'Spanish (Prototype)',
-        notes: 'Timing-aligned multilingual voice synthesis workflow with subtitle sync.',
-        embedType: 'image',
-        src: 'images/projects/ai-localization.svg'
+        code: 'TA',
+        name: 'Tamil',
+        notes: 'Timing-aligned Tamil voice adaptation synchronized frame-for-frame with the master cut.',
+        src: 'Videos/localized/ta.mp4'
+      },
+      {
+        code: 'TE',
+        name: 'Telugu',
+        notes: 'Dialogue-adapted Telugu dubbing preserving emotional pacing and visual cues.',
+        src: 'Videos/localized/te.mp4'
+      },
+      {
+        code: 'KN',
+        name: 'Kannada',
+        notes: 'Regional Kannada voice synthesis mixed to match music and SFX stems.',
+        src: 'Videos/localized/kn.mp4'
+      },
+      {
+        code: 'ML',
+        name: 'Malayalam',
+        notes: 'Malayalam localized track synchronized across the full 2m 19s runtime.',
+        src: 'Videos/localized/ml.mp4'
       }
     ],
-    overview: 'An experimental localization workflow exploring how a master film can adapt cleanly across languages while preserving vocal character and timing.',
-    objective: 'Prototype scalable multilingual adaptation using AI voice generation, translation pacing, and lip-sync tooling.',
-    contribution: 'Dialogue segmentation, voice synthesis testing, audio stem cleanup, and multilingual mix verification.',
-    approach: 'Separated music and SFX stems cleanly from dialogue before adapting pacing per target language.',
-    breakdown: {
-      manual: 'Stem separation, mix balancing, and subtitle timing alignment.',
-      ai: 'AI voice synthesis, multilingual dubbing alignment, and lip-sync testing.'
-    },
+    overview: 'An animated Spider-Man vertical storytelling film featuring illustrated action shots and character Polaroid sequences, localized across Hindi (Original), English, Tamil, Telugu, Kannada, and Malayalam with instant mid-playback language switching.',
+    howMade: 'Separated dialogue from music and SFX stems for localized AI voice generation, verified an identical 8,352-frame (60 fps) timeline across all six MP4 tracks, and engineered a double-buffered HTML5 switcher that preserves exact timestamps, volume, mute state, and playback speed without blank flashes.',
     tools: ['ElevenLabs', 'HeyGen', 'Descript', 'Adobe Audition', 'Adobe Premiere Pro'],
     deliverables: [
-      'Clean M&E stems',
-      'Multilingual localization prototypes'
+      '6 synchronized localized MP4 tracks (EN, HI, TA, TE, KN, ML)',
+      'Double-buffered HTML5 language switcher player'
     ]
   },
   {
@@ -130,25 +190,24 @@ const PROJECTS_DATA = [
     group: 'landscape',
     format: '16:9',
     isVideo: true,
-    title: 'Travel & Lifestyle Cinematic Film',
-    primaryCategory: 'Social Content',
-    categories: ['social-content', 'corporate'],
-    productionMethod: 'Manual Production',
-    projectType: 'Client Work',
+    title: 'Corporate Lifestyle',
+    primaryCategory: 'Corporate Films',
+    categories: ['corporate', 'social-content'],
+    projectType: 'Professional Work',
     year: '2025',
     role: 'Editor & Colorist',
     thumbnail: 'images/projects/corporate-film.svg',
     mediaType: 'iframe',
-    embedUrl: 'https://drive.google.com/file/d/1JsnZTONkJmi4RIGXKJuheStyE02neARx/preview',
-    overview: 'An atmospheric travel and lifestyle story driven by ambient sound design, natural rhythm, and warm cinematic grading.',
-    objective: 'Capture sense of place and mood through cohesive pacing and seamless audio transitions.',
-    contribution: 'Story assembly, ambient soundscaping, speed-ramping, and film-inspired color grading.',
-    approach: 'Built smooth scene bridges using foley risers and matched movement cuts.',
+    embedUrl: 'https://drive.google.com/file/d/1Ku_h4S6YELmVTERCmJTPG6csod4xoLfw/preview',
+    overview: 'A workplace culture and corporate lifestyle video highlighting everyday team values, etiquette, and authentic office moments.',
+    objective: 'Present workplace culture in a relatable, engaging visual narrative for employer branding.',
+    contribution: 'Story assembly, rhythmic pacing, sound design, and color grading.',
+    approach: 'Kept natural team interactions front and center with clean transitions and balanced audio.',
     breakdown: {
-      manual: 'Narrative editing, ambient sound design, and color grading.'
+      manual: 'Narrative editing, sound design, and color grading.'
     },
     tools: ['DaVinci Resolve', 'Adobe Premiere Pro', 'Adobe Audition'],
-    deliverables: ['16:9 atmospheric travel film']
+    deliverables: ['16:9 corporate lifestyle film']
   },
   {
     id: 'motivational-montage',
@@ -158,236 +217,410 @@ const PROJECTS_DATA = [
     title: 'High-Impact Story Montage',
     primaryCategory: 'Advertisements',
     categories: ['advertisements', 'social-content'],
-    productionMethod: 'Manual Production',
     projectType: 'Client Work',
     year: '2025',
     role: 'Video Editor & Sound Designer',
-    thumbnail: 'images/projects/corporate-film.svg',
+    thumbnail: 'images/thumbs/1gx25MkEQBSAN6IsVEDlKXGbiAdWEG-Xu.jpg',
     mediaType: 'iframe',
     embedUrl: 'https://drive.google.com/file/d/1gx25MkEQBSAN6IsVEDlKXGbiAdWEG-Xu/preview',
-    overview: 'A dynamic storytelling montage built around crescendo music phrasing, punchy sound risers, and visual momentum.',
-    objective: 'Build emotional energy and sustain viewer attention from opening hook to closing frame.',
-    contribution: 'Pacing architecture, beat-synced cutting, voice-music ducking, and finishing.',
-    approach: 'Cut visually on percussive hits and vocal cadence to maximize rhythmic impact.',
-    breakdown: {
-      manual: 'Beat-synced montage editing, SFX layering, and audio mixing.'
-    },
-    tools: ['Adobe Premiere Pro', 'After Effects', 'Adobe Audition'],
-    deliverables: ['16:9 montage master']
+    overview: 'A high-energy storytelling montage built around NBA arena highlights, crescendo music phrasing, punchy sound risers, and beat-driven momentum.',
+    howMade: 'Cut high-impact visual moments on percussive beats in Adobe Premiere Pro, layered kinetic accents in After Effects, and mixed risers & dialogue ducking in Adobe Audition.',
+    tools: ['Adobe Premiere Pro', 'Adobe After Effects', 'Adobe Audition'],
+    deliverables: ['16:9 montage master', 'Synced music & SFX stems']
   },
   {
     id: 'podcast-full-episode',
     group: 'landscape',
     format: '16:9',
     isVideo: true,
-    title: 'Long-Form Podcast Production',
-    primaryCategory: 'Social Content',
-    categories: ['social-content', 'corporate'],
-    productionMethod: 'Manual Production',
-    projectType: 'Client Work',
+    title: 'Corporate Events',
+    primaryCategory: 'Corporate Films',
+    categories: ['corporate', 'social-content'],
+    projectType: 'Professional Work',
     year: '2025',
-    role: 'Podcast Editor',
-    thumbnail: 'images/projects/corporate-film.svg',
+    role: 'Video Editor & Producer',
+    thumbnail: 'images/thumbs/1Q9RBq9qBUqiy10lV6_cXiXDqcnuw_Sv8.jpg',
     mediaType: 'iframe',
-    embedUrl: 'https://drive.google.com/file/d/1MesLxCWcbiDvdhsTUIxrO47akzvmCDyX/preview',
-    overview: 'Multi-camera long-form podcast episode editing with conversational pacing, lower-thirds, and broadcast dialogue clarity.',
-    objective: 'Create a polished long-form viewing experience with balanced vocal loudness and crisp camera switching.',
-    contribution: 'Multi-cam switching, pacing cleanup, dialogue EQ/compression, and intro/outro integration.',
-    approach: 'Preserved natural conversation rhythm while tightening pauses and framing key reactions.',
+    embedUrl: 'https://drive.google.com/file/d/1Q9RBq9qBUqiy10lV6_cXiXDqcnuw_Sv8/preview',
+    overview: 'Corporate event coverage and highlights showcasing team engagement, candid moments, and structured visual storytelling.',
+    objective: 'Capture event atmosphere and organizational spirit in a crisp, share-ready 16:9 feature.',
+    contribution: 'Highlight selection, narrative sequencing, dialogue cleanup, and music pacing.',
+    approach: 'Combined candid reactions and key event moments into a cohesive celebratory rhythm.',
     breakdown: {
-      manual: 'Multi-cam sync, editorial cutdowns, and dialogue mastering.'
+      manual: 'Event highlight assembly, audio balancing, and color correction.'
     },
-    tools: ['Adobe Premiere Pro', 'Adobe Audition', 'Descript'],
-    deliverables: ['Full 16:9 podcast episode']
+    tools: ['Adobe Premiere Pro', 'Adobe Audition', 'DaVinci Resolve'],
+    deliverables: ['16:9 corporate event feature']
   },
   {
     id: 'agentic-creative-pipeline',
     group: 'landscape',
     format: '16:9',
-    isVideo: false,
+    isVideo: true,
     title: 'Agentic AI Production Pipeline',
     primaryCategory: 'AI Workflows',
     categories: ['ai-workflows'],
-    productionMethod: 'Hybrid Production',
     projectType: 'Experimental Project',
     year: '2026',
     role: 'Creative Technologist',
-    thumbnail: 'images/projects/creative-automation.svg',
-    mediaType: 'gallery',
-    gallery: [
-      {
-        src: 'images/projects/creative-automation.svg',
-        caption: 'Brief / API -> Agent + MCP -> Render Pipe -> Delivery'
-      }
-    ],
-    overview: 'An experimental creative automation workflow connecting scripting agents, MCP tools, asset generation APIs, and programmatic video assembly.',
-    objective: 'Streamline repetitive production stages between ideation, asset variants, and delivery while keeping human creative judgment central.',
-    contribution: 'System architecture mapping, tool integration testing, and prototype pipeline validation.',
-    approach: 'Mapped manual editorial checkpoints to modular automated steps.',
-    breakdown: {
-      manual: 'Workflow architecture design and editorial quality gates.',
-      ai: 'Agentic prompt chaining, MCP tool calls, and API asset prototypes.'
-    },
-    tools: ['Claude', 'OpenAI Codex', 'Google Antigravity', 'MCP', 'Remotion'],
-    deliverables: ['Experimental creative automation architecture']
+    thumbnail: 'images/projects/creative-tech-intro-thumb.png',
+    mediaType: 'iframe',
+    embedUrl: 'https://drive.google.com/file/d/18j2_8NvoUpjJ42Ece8y9PtNwiPAiv3l4/preview',
+    overview: 'An introduction film showcasing Creative Technology & Automation—visualizing dynamic LUMA product ad prototyping cards connected through agentic task routing, MCP tool integrations, APIs, and programmable video pipelines.',
+    howMade: 'Architected automated prompt-to-video prototypes using Claude, Codex, MCP integrations, and Remotion, animated the node-graph workflow diagram and status states ("Planning tasks...", "Ready for Review") in After Effects, and edited the 16:9 presentation cut.',
+    tools: ['Claude', 'OpenAI Codex', 'Google Antigravity', 'MCP', 'Remotion', 'Adobe After Effects'],
+    deliverables: [
+      '16:9 1080p Creative Technology intro video',
+      'Automated creative workflow architecture'
+    ]
   },
 
+  // -- FACELESS 16:9 LANDSCAPE FILMS (REVEALED AFTER SEE MORE) --
+  ...[
+    {
+      id: 'faceless-ankit-gupta',
+      group: 'landscape',
+      format: '16:9',
+      title: 'Ankit Gupta — Creator Story',
+      primaryCategory: 'Social Content',
+      categories: ['social-content', 'motion-design'],
+      thumbnail: 'images/thumbs/1mLyztYV2PRxV4B2FfP0-HaQ-gebZBgLT.jpg',
+      driveId: '1mLyztYV2PRxV4B2FfP0-HaQ-gebZBgLT',
+      overview: '16:9 documentary-style faceless storytelling film edited with archival visual pacing and clean audio mix.'
+    },
+    {
+      id: 'faceless-top-10-blocks',
+      group: 'landscape',
+      format: '16:9',
+      title: 'Top 10 Blocks — Visual Breakdown',
+      primaryCategory: 'Motion Design',
+      categories: ['motion-design', 'social-content'],
+      thumbnail: 'images/thumbs/1JsnZTONkJmi4RIGXKJuheStyE02neARx.jpg',
+      driveId: '1JsnZTONkJmi4RIGXKJuheStyE02neARx',
+      overview: 'Ranked 16:9 countdown visual feature combining dynamic B-roll assembly, motion callouts, and retention editing.'
+    },
+    {
+      id: 'faceless-yg-media',
+      group: 'landscape',
+      format: '16:9',
+      title: 'YG Media — Documentary Feature',
+      primaryCategory: 'Advertisements',
+      categories: ['advertisements', 'social-content'],
+      thumbnail: 'images/thumbs/1MesLxCWcbiDvdhsTUIxrO47akzvmCDyX.jpg',
+      driveId: '1MesLxCWcbiDvdhsTUIxrO47akzvmCDyX',
+      overview: 'Wide-format faceless digital story crafted around crisp voiceover flow, B-roll layering, and sound design.'
+    },
+    {
+      id: 'faceless-ipl-video',
+      group: 'landscape',
+      format: '16:9',
+      title: 'IPL Highlights — Sports Story',
+      primaryCategory: 'Social Content',
+      categories: ['social-content', 'advertisements'],
+      thumbnail: 'images/projects/corporate-film.svg',
+      driveId: '1IQuMDhsI2YdkvLrpyWg4IkO5_hyNBbQh',
+      overview: '16:9 cricket storytelling edit structured with rhythmic match highlights and energetic audio cues.'
+    },
+    {
+      id: 'anim-nico',
+      group: 'landscape',
+      format: '16:9',
+      title: 'Nico',
+      primaryCategory: 'Motion Design',
+      categories: ['motion-design', 'ai-filmmaking'],
+      thumbnail: 'images/projects/motion-explainer.svg',
+      driveId: '1hSfS-NEMpB4xhZvj_E4O6VyEpl0RNvY2',
+      overview: 'Extended horizontal Animation x AI character storytelling film combining motion design craft and generative visuals.'
+    },
+    {
+      id: 'faceless-money-trap',
+      group: 'landscape',
+      format: '16:9',
+      title: 'Money Trap — Faceless Finance Story',
+      primaryCategory: 'Advertisements',
+      categories: ['advertisements', 'social-content'],
+      thumbnail: 'images/thumbs/1NtwN1hWp0Od_P8IbBXbVs0qtuuvrE2Cl.jpg',
+      driveId: '1NtwN1hWp0Od_P8IbBXbVs0qtuuvrE2Cl',
+      overview: '16:9 faceless finance narrative built around visual storytelling, desk-prop cinematics, and voiceover pacing.'
+    }
+  ].map(buildDriveVideo),
+
   // -- 9:16 PORTRAIT PROJECTS --
-  {
-    id: 'ai-cinematic-film',
-    group: 'portrait',
-    format: '9:16',
-    isVideo: true,
-    title: 'AI Cinematic Film',
-    primaryCategory: 'AI Filmmaking',
-    categories: ['ai-filmmaking', 'social-content'],
-    productionMethod: 'AI Generated',
-    projectType: 'Concept Project',
-    year: '2026',
-    role: 'AI Director & Post-Production Lead',
-    thumbnail: 'images/projects/portrait-ai.svg',
-    mediaType: 'iframe',
-    embedUrl: 'https://www.instagram.com/reel/DRl4vOuCCdW/embed',
-    overview: 'A short-form generative film focused on cinematic camera grammar, visual continuity, and atmospheric vertical storytelling.',
-    objective: 'Test cohesive mood, lighting continuity, and dramatic pacing in generative vertical cinema.',
-    contribution: 'Prompt direction, keyframe curation, image-to-video motion synthesis, editing, and sound design.',
-    approach: 'Planned intentional shot lists before generating motion clips and refining in post.',
-    breakdown: {
-      manual: 'Montage pacing, sound layering, and color polish.',
-      ai: 'Prompt engineering, keyframe styling, and generative video passes.'
+
+  // -- ANIMATION x AI (9:16 DRIVE REELS) --
+  ...[
+    {
+      id: 'anim-batman-frnd',
+      title: 'Batman x FRND',
+      primaryCategory: 'AI Filmmaking',
+      categories: ['ai-filmmaking', 'motion-design', 'social-content'],
+      thumbnail: 'images/thumbs/1i8bJCdnVr05n30mKdlOoIs3INQ_6koUs.jpg',
+      driveId: '1i8bJCdnVr05n30mKdlOoIs3INQ_6koUs',
+      overview: 'Character-driven Animation x AI vertical reel blending superhero visual styling with motion graphics and social storytelling.'
     },
-    tools: ['Midjourney', 'Runway', 'Google Veo', 'Adobe Premiere Pro', 'After Effects'],
-    deliverables: ['9:16 vertical cinematic film']
-  },
-  {
-    id: 'motion-graphics-explainer',
-    group: 'portrait',
-    format: '9:16',
-    isVideo: true,
-    title: 'Motion Graphics Explainer',
-    primaryCategory: 'Motion Design',
-    categories: ['motion-design', 'social-content'],
-    productionMethod: 'Manual Production',
-    projectType: 'Client Work',
-    year: '2025',
-    role: 'Motion Designer & Editor',
-    thumbnail: 'images/projects/portrait-motion.svg',
-    mediaType: 'iframe',
-    embedUrl: 'https://www.instagram.com/reel/DRhMB5_D5q7/embed',
-    overview: 'A fast-paced motion graphics and kinetic typography explainer crafted for mobile-first attention and clarity.',
-    objective: 'Distill complex ideas into crisp, dynamic visual beats with tight audio sync.',
-    contribution: 'Storyboarding, typography layouts, bezier motion animation, and SFX timing.',
-    approach: 'Used custom speed graphs and strong typographic contrast to guide viewer focus.',
-    breakdown: {
-      manual: 'Keyframe curve sculpting, kinetic typography rigging, and sound timing in After Effects.'
+    {
+      id: 'anim-deadpool-frnd',
+      title: 'Deadpool x FRND',
+      primaryCategory: 'AI Filmmaking',
+      categories: ['ai-filmmaking', 'motion-design', 'social-content'],
+      thumbnail: 'images/thumbs/1hpT7DncZ74fo2OpUcY-RsQvEFCq8qbgM.jpg',
+      driveId: '1hpT7DncZ74fo2OpUcY-RsQvEFCq8qbgM',
+      overview: 'Fast-paced Animation x AI vertical reel featuring stylized character animation, snappy cuts, and rhythmic sound design.'
     },
-    tools: ['Adobe After Effects', 'Illustrator', 'Adobe Premiere Pro', 'Figma'],
-    deliverables: ['9:16 animated explainer']
-  },
-  {
-    id: 'brand-advertisement',
-    group: 'portrait',
-    format: '9:16',
-    isVideo: true,
-    title: 'Brand Advertisement',
-    primaryCategory: 'Advertisements',
-    categories: ['advertisements', 'ai-filmmaking'],
-    productionMethod: 'Hybrid Production',
-    projectType: 'Concept Project',
-    year: '2026',
-    role: 'Creative Director & Editor',
-    thumbnail: 'images/projects/portrait-social.svg',
-    mediaType: 'iframe',
-    embedUrl: 'https://www.instagram.com/reel/DMIEj52vPYh/embed',
-    overview: 'A commercial product visualization showcase combining generative staging with sharp commercial editing.',
-    objective: 'Demonstrate high-impact vertical commercial storytelling for digital campaigns.',
-    contribution: 'Directed product framing, generative environment exploration, commercial pacing, and finishing.',
-    approach: 'Emphasized tactile lighting contrast and hook-first visual framing.',
-    breakdown: {
-      manual: 'Commercial edit pacing, titles, and sound polish.',
-      ai: 'Generative environment staging and product visualization passes.'
+    {
+      id: 'anim-ironman-frnd',
+      title: 'Iron Man x FRND',
+      primaryCategory: 'AI Filmmaking',
+      categories: ['ai-filmmaking', 'motion-design', 'social-content'],
+      thumbnail: 'images/thumbs/19UeVLbbZMwT0whMhuREFZqI-gqQ7r4jq.jpg',
+      driveId: '19UeVLbbZMwT0whMhuREFZqI-gqQ7r4jq',
+      overview: 'Sci-fi HUD and AI animation vertical piece crafted for high-energy brand storytelling.'
     },
-    tools: ['Runway', 'Adobe Firefly', 'After Effects', 'Adobe Premiere Pro'],
-    deliverables: ['9:16 commercial promo reel']
-  },
-  {
-    id: 'ai-brand-concept-reel',
-    group: 'portrait',
-    format: '9:16',
-    isVideo: true,
-    title: 'AI Brand Concept Reel',
-    primaryCategory: 'AI Filmmaking',
-    categories: ['ai-filmmaking', 'advertisements'],
-    productionMethod: 'AI Generated',
-    projectType: 'Concept Project',
-    year: '2026',
-    role: 'AI Visual Director',
-    thumbnail: 'images/projects/portrait-ai.svg',
-    mediaType: 'iframe',
-    embedUrl: 'https://www.instagram.com/reel/DPiYTl8iB8T/embed',
-    overview: 'Generative brand concept exploration uniting smooth visual transitions with modern advertising pacing.',
-    objective: 'Prototype rapid visual brand storytelling through generative video tools.',
-    contribution: 'Concept direction, prompt iteration, sequence assembly, and sound design.',
-    approach: 'Combined crisp imagery with beat-driven short cuts.',
-    breakdown: {
-      manual: 'Rhythmic sequence editing and audio sync.',
-      ai: 'Generative shot synthesis and visual style exploration.'
+    {
+      id: 'anim-mausam-dosti-ka',
+      title: 'Mausam Dosti Ka',
+      primaryCategory: 'Motion Design',
+      categories: ['motion-design', 'ai-filmmaking', 'social-content'],
+      thumbnail: 'images/thumbs/1FagzY9dPAmFpnJHkAfa48c0KEhZFz8QI.jpg',
+      driveId: '1FagzY9dPAmFpnJHkAfa48c0KEhZFz8QI',
+      overview: 'Narrative Animation x AI short celebrating friendship through stylized visuals and atmospheric audio.'
     },
-    tools: ['Runway', 'Midjourney', 'Adobe Premiere Pro'],
-    deliverables: ['9:16 AI concept reel']
-  },
-  {
-    id: 'ai-event-teaser',
-    group: 'portrait',
-    format: '9:16',
-    isVideo: true,
-    title: 'Event Highlight Teaser',
-    primaryCategory: 'Social Content',
-    categories: ['social-content', 'corporate'],
-    productionMethod: 'Hybrid Production',
-    projectType: 'Client Work',
-    year: '2025',
-    role: 'Video Editor & Motion Artist',
-    thumbnail: 'images/projects/portrait-social.svg',
-    mediaType: 'iframe',
-    embedUrl: 'https://www.instagram.com/reel/DLUeA9Hvam-/embed',
-    overview: 'Vertical event teaser cut capturing live energy, crowd highlights, and fast-paced editorial rhythm.',
-    objective: 'Deliver a share-ready social recap for vertical feeds.',
-    contribution: 'Highlight selection, rhythmic editing, kinetic overlays, and audio sync.',
-    approach: 'Matched rapid visual bursts to soundtrack tempo.',
-    breakdown: {
-      manual: 'Fast-cut highlight editing and title overlays.',
-      ai: 'AI-assisted visual enhancement.'
+    {
+      id: 'anim-thanos-frnd',
+      title: 'Thanos x FRND',
+      primaryCategory: 'AI Filmmaking',
+      categories: ['ai-filmmaking', 'motion-design', 'social-content'],
+      thumbnail: 'images/thumbs/1FkKDFFkmM9LRjQne523yenT28pdVDlhO.jpg',
+      driveId: '1FkKDFFkmM9LRjQne523yenT28pdVDlhO',
+      overview: 'Cinematic Animation x AI character crossover reel built with dynamic compositing and sound punch.'
     },
-    tools: ['Adobe Premiere Pro', 'After Effects'],
-    deliverables: ['9:16 Instagram Reel']
-  },
-  {
-    id: 'ai-vfx-breakdown',
-    group: 'portrait',
-    format: '9:16',
-    isVideo: true,
-    title: 'VFX & Compositing Breakdown',
-    primaryCategory: 'Motion Design',
-    categories: ['motion-design', 'ai-filmmaking'],
-    productionMethod: 'Hybrid Production',
-    projectType: 'Personal Project',
-    year: '2026',
-    role: 'VFX Compositor & Motion Artist',
-    thumbnail: 'images/projects/portrait-motion.svg',
-    mediaType: 'iframe',
-    embedUrl: 'https://www.instagram.com/reel/DNNpe03Proo/embed',
-    overview: 'Visual effects compositing, motion tracking, and generative layer integration presented in a concise vertical showcase.',
-    objective: 'Demonstrate clean compositing integration paired with modern generative assets.',
-    contribution: 'Motion tracking, keying/roto compositing, lighting match, and final color grade.',
-    approach: 'Focused on edge blending, perspective lock, and film grain consistency.',
-    breakdown: {
-      manual: 'Tracking, roto, and compositing layers in After Effects.',
-      ai: 'Generative visual element exploration.'
+
+    // -- FRND AI STORYTELLING (9:16 DRIVE REELS) --
+    {
+      id: 'frnd-story-wild-boardroom',
+      title: 'Wild Boardroom — AI Narrative',
+      primaryCategory: 'AI Filmmaking',
+      categories: ['ai-filmmaking', 'advertisements', 'social-content'],
+      thumbnail: 'images/thumbs/1oZyGDncrj_7YemyWwss1aAD7PKQxVaR_.jpg',
+      driveId: '1oZyGDncrj_7YemyWwss1aAD7PKQxVaR_',
+      overview: 'Vertical AI storytelling ad creative featuring stylized boardroom animal characters with expressive dialogue delivery and hook-first social pacing.',
+      howMade: 'Generated expressive character visuals and lip-synced performances using Claude, ChatGPT, Google Flow, Magnific, HeyGen, and Higgsfield, then assembled the final rhythm and cut cleanly in Adobe Premiere Pro.',
+      tools: AI_STORY_TOOLS,
+      deliverables: ['9:16 vertical AI character reel', 'Matched dialogue & narrative cut']
     },
-    tools: ['After Effects', 'DaVinci Resolve', 'Runway'],
-    deliverables: ['9:16 VFX breakdown reel']
-  },
+    {
+      id: 'frnd-story-shayari-room',
+      title: 'FRND Shayari Room — AI Story',
+      primaryCategory: 'AI Filmmaking',
+      categories: ['ai-filmmaking', 'advertisements', 'social-content'],
+      thumbnail: 'images/thumbs/1Dmfg7he-6KC-b6-2ijraC_Fav7-jue_x.jpg',
+      driveId: '1Dmfg7he-6KC-b6-2ijraC_Fav7-jue_x',
+      overview: 'Vertical AI storytelling ad variation exploring conversational narrative pacing and warm studio lighting.'
+    },
+    {
+      id: 'frnd-story-campus-serpents',
+      title: 'Campus Serpents — AI Story',
+      primaryCategory: 'AI Filmmaking',
+      categories: ['ai-filmmaking', 'advertisements', 'social-content'],
+      thumbnail: 'images/thumbs/14h_kE7CXsfVc7EmwOjqVLQgXkL5P8cIA.jpg',
+      driveId: '14h_kE7CXsfVc7EmwOjqVLQgXkL5P8cIA',
+      overview: 'Refined vertical AI narrative cut iterating on character animation, hook retention, and visual continuity.'
+    },
+    {
+      id: 'frnd-story-golden-kingdom',
+      title: 'Golden Kingdom — AI World Film',
+      primaryCategory: 'AI Filmmaking',
+      categories: ['ai-filmmaking', 'advertisements', 'social-content'],
+      thumbnail: 'images/thumbs/1_DtLUyGOANKc6oUAwDtcZunQ1AzItSBQ.jpg',
+      driveId: '1_DtLUyGOANKc6oUAwDtcZunQ1AzItSBQ',
+      overview: 'Aerial world-building AI storytelling sequence testing visual scale and spoken narrative rhythm.'
+    },
+    {
+      id: 'frnd-story-standup-spotlight-1',
+      title: 'Stand-Up Spotlight — Cut I',
+      primaryCategory: 'AI Filmmaking',
+      categories: ['ai-filmmaking', 'advertisements', 'social-content'],
+      thumbnail: 'images/thumbs/1UQ9UUxeuu0TLERtu3SqbdBCmrA0YBxaJ.jpg',
+      driveId: '1UQ9UUxeuu0TLERtu3SqbdBCmrA0YBxaJ',
+      overview: 'Vertical AI storytelling episode built with stage-lit character framing and social ad pacing.'
+    },
+    {
+      id: 'frnd-story-titu-ka-gyaan',
+      title: 'Titu Ka Gyaan — AI Episode',
+      primaryCategory: 'AI Filmmaking',
+      categories: ['ai-filmmaking', 'advertisements', 'social-content'],
+      thumbnail: 'images/thumbs/1_rt-eybdGZNN0AjswyJpCxnbDNI9lihY.jpg',
+      driveId: '1_rt-eybdGZNN0AjswyJpCxnbDNI9lihY',
+      overview: 'Conversational chai-stall AI film focusing on dialogue pacing, character warmth, and sound clarity.'
+    },
+    {
+      id: 'frnd-story-mohalla-chronicles',
+      title: 'Mohalla Chronicles — AI Short',
+      primaryCategory: 'AI Filmmaking',
+      categories: ['ai-filmmaking', 'advertisements', 'social-content'],
+      thumbnail: 'images/thumbs/182jIg0mC-yA2OcmCg_Sza0cwbOJN8ska.jpg',
+      driveId: '182jIg0mC-yA2OcmCg_Sza0cwbOJN8ska',
+      overview: 'Slice-of-life vertical AI narrative cut crafted for social storytelling campaigns.'
+    },
+    {
+      id: 'frnd-story-wallbreaker-vfx',
+      title: 'Wallbreaker Entry — AI VFX Cut',
+      primaryCategory: 'AI Filmmaking',
+      categories: ['ai-filmmaking', 'advertisements', 'social-content'],
+      thumbnail: 'images/thumbs/1aisHENsU5tMLgLigAIZq8FCgPzm49fDR.jpg',
+      driveId: '1aisHENsU5tMLgLigAIZq8FCgPzm49fDR',
+      overview: 'Action-driven AI storytelling campaign cut uniting VFX destruction and punchy pacing.'
+    },
+    {
+      id: 'frnd-story-standup-spotlight-2',
+      title: 'Stand-Up Spotlight — Cut II',
+      primaryCategory: 'AI Filmmaking',
+      categories: ['ai-filmmaking', 'advertisements', 'social-content'],
+      thumbnail: 'images/thumbs/1YL6UjgGaUHjoZHGlsMF4W-CcoEe_Po7i.jpg',
+      driveId: '1YL6UjgGaUHjoZHGlsMF4W-CcoEe_Po7i',
+      overview: 'Extended vertical stand-up comedy cut exploring expressive delivery and generative lighting transitions.'
+    },
+    {
+      id: 'frnd-story-tarot-reading',
+      title: 'Tarot Reading — Character Film',
+      primaryCategory: 'AI Filmmaking',
+      categories: ['ai-filmmaking', 'advertisements', 'social-content'],
+      thumbnail: 'images/thumbs/1kUpRSnIj9MnjEphxSTZn69hSnl_OUZ2M.jpg',
+      driveId: '1kUpRSnIj9MnjEphxSTZn69hSnl_OUZ2M',
+      overview: 'Atmospheric vertical AI storytelling film centered on tarot character dialogue and close-up framing.'
+    },
+    {
+      id: 'frnd-story-week-one',
+      title: 'Week One — Creator Story',
+      primaryCategory: 'AI Filmmaking',
+      categories: ['ai-filmmaking', 'advertisements', 'social-content'],
+      thumbnail: 'images/thumbs/1_VHecmDvvMqgCJWK_nXHrFtxnVOOk0bM.jpg',
+      driveId: '1_VHecmDvvMqgCJWK_nXHrFtxnVOOk0bM',
+      overview: 'Tight vertical cutdown tailored for relatable creator transformation storytelling and mobile retention.'
+    },
+    {
+      id: 'frnd-story-monochrome-portrait',
+      title: 'Monochrome Portrait — AI Cinema',
+      primaryCategory: 'AI Filmmaking',
+      categories: ['ai-filmmaking', 'advertisements', 'social-content'],
+      thumbnail: 'images/thumbs/16sFbVmhKkqazrk1lsQ415aNospvu063W.jpg',
+      driveId: '16sFbVmhKkqazrk1lsQ415aNospvu063W',
+      overview: 'High-contrast monochrome AI character study blending dramatic voiceover with close-up generative shots.'
+    },
+    {
+      id: 'frnd-story-mythic-council',
+      title: 'Mythic Council — AI Episode II',
+      primaryCategory: 'AI Filmmaking',
+      categories: ['ai-filmmaking', 'advertisements', 'social-content'],
+      thumbnail: 'images/thumbs/1X3bZuI9SGQo_o1Sx_UDjaSv-bslbFMpT.jpg',
+      driveId: '1X3bZuI9SGQo_o1Sx_UDjaSv-bslbFMpT',
+      overview: 'Multi-character AI storytelling cut refined for dramatic beats and stylized visual polish.'
+    },
+    {
+      id: 'frnd-story-village-host',
+      title: 'Village Host — Narrative Cut',
+      primaryCategory: 'AI Filmmaking',
+      categories: ['ai-filmmaking', 'advertisements', 'social-content'],
+      thumbnail: 'images/thumbs/1404YKK-8DPaSvY_Ko70b8R45AfsGAHfd.jpg',
+      driveId: '1404YKK-8DPaSvY_Ko70b8R45AfsGAHfd',
+      overview: 'Outdoor location-styled vertical AI storytelling piece driven by natural spoken performance.'
+    }
+  ].map(buildDriveReel),
+  ...[
+    // -- FACELESS 9:16 REELS (AFTER SEE MORE) --
+    {
+      id: 'faceless-looksmaxxing-reel',
+      title: 'Looksmaxxing — Visual Cut',
+      primaryCategory: 'Social Content',
+      categories: ['social-content', 'motion-design'],
+      thumbnail: 'images/thumbs/1rwi3-jvSofHdbDPR85gb2SNcBrfA6DVA.jpg',
+      driveId: '1rwi3-jvSofHdbDPR85gb2SNcBrfA6DVA',
+      overview: '9:16 faceless vertical edit utilizing fast visual hooks and punchy motion timing.'
+    },
+    {
+      id: 'faceless-reels-097',
+      title: 'Creator Hook — Short Reel',
+      primaryCategory: 'Social Content',
+      categories: ['social-content', 'motion-design'],
+      thumbnail: 'images/thumbs/12evcHp86QgNuFT1Kq3Cbt9raQBSnO-2o.jpg',
+      driveId: '12evcHp86QgNuFT1Kq3Cbt9raQBSnO-2o',
+      overview: '9:16 engaging creator hook reel paced with bold kinetic captions and retention cuts.'
+    },
+    {
+      id: 'faceless-tanishq',
+      title: 'Tanishq — Luxury Jewelry Reel',
+      primaryCategory: 'Advertisements',
+      categories: ['advertisements', 'social-content'],
+      thumbnail: 'images/projects/portrait-social.svg',
+      driveId: '1KAbIoKqd_GKfRR3XWoVcbcc0DYLpF_Yg',
+      overview: 'Vertical luxury jewelry visual story showcasing elegant framing and refined commercial pacing.'
+    },
+
+    // -- CORP EVENTS 9:16 REELS (AFTER SEE MORE) --
+    {
+      id: 'corp-events-blood-donation',
+      title: 'Blood Donation Drive — Corp Events',
+      primaryCategory: 'Corporate Films',
+      categories: ['corporate', 'social-content'],
+      thumbnail: 'images/thumbs/1ULEKkSiWaegKbAYvWZHlOm3s7hKagaIu.jpg',
+      driveId: '1ULEKkSiWaegKbAYvWZHlOm3s7hKagaIu',
+      overview: 'Corporate CSR blood donation drive reel highlighting team participation and workplace empathy.'
+    },
+    {
+      id: 'corp-events-eq6',
+      title: 'Workplace Voices — Episode 06',
+      primaryCategory: 'Corporate Films',
+      categories: ['corporate', 'social-content'],
+      thumbnail: 'images/thumbs/1C65-kQFMiUg2WUh6ilsFgYbEHgt-rqih.jpg',
+      driveId: '1C65-kQFMiUg2WUh6ilsFgYbEHgt-rqih',
+      overview: 'Short-form corporate event highlight capturing candid team conversations and stage moments.'
+    },
+    {
+      id: 'corp-events-techsparks-karan',
+      title: 'TechSparks Karan — Event Reel',
+      primaryCategory: 'Corporate Films',
+      categories: ['corporate', 'social-content'],
+      thumbnail: 'images/thumbs/1hk-9sP4WVPSoralcDE8sopMl26mpolv2.jpg',
+      driveId: '1hk-9sP4WVPSoralcDE8sopMl26mpolv2',
+      overview: 'Vertical keynote and TechSparks conference reel edited for fast-paced leadership storytelling.'
+    },
+    {
+      id: 'corp-events-testimonial-ep8',
+      title: 'Team Spotlight — Testimonial Ep 08',
+      primaryCategory: 'Corporate Films',
+      categories: ['corporate', 'social-content'],
+      thumbnail: 'images/thumbs/1V-Y9X4JRj4j9SysfIajZoI-YlQbNY8gz.jpg',
+      driveId: '1V-Y9X4JRj4j9SysfIajZoI-YlQbNY8gz',
+      overview: 'Employer branding vertical testimonial sharing employee growth and team culture.'
+    },
+    {
+      id: 'corp-events-testimonial-ep9',
+      title: 'Team Spotlight — Testimonial Ep 09',
+      primaryCategory: 'Corporate Films',
+      categories: ['corporate', 'social-content'],
+      thumbnail: 'images/thumbs/1gXX9pq4Mfp3_Kz6gbBzK4qDAm0yQJkJz.jpg',
+      driveId: '1gXX9pq4Mfp3_Kz6gbBzK4qDAm0yQJkJz',
+      overview: 'Employee perspective vertical film edited with clean sound mixing and natural visual pacing.'
+    },
+    {
+      id: 'corp-events-testimonials',
+      title: 'Culture Stories — Testimonials',
+      primaryCategory: 'Corporate Films',
+      categories: ['corporate', 'social-content'],
+      thumbnail: 'images/thumbs/12LLHZqgSNcldrDylIvf3xFvAZYpnUOC3.jpg',
+      driveId: '12LLHZqgSNcldrDylIvf3xFvAZYpnUOC3',
+      overview: 'Multi-voice corporate testimonial reel crafted for social employer branding campaigns.'
+    },
+    {
+      id: 'corp-events-testimonial-reel-3',
+      title: 'Employee Reflections — Cut III',
+      primaryCategory: 'Corporate Films',
+      categories: ['corporate', 'social-content'],
+      thumbnail: 'images/thumbs/1AZfCUfaEmONUAExPs_q0oH06WmlaDc00.jpg',
+      driveId: '1AZfCUfaEmONUAExPs_q0oH06WmlaDc00',
+      overview: 'Concise vertical team testimonial cut focused on clarity and authentic delivery.'
+    }
+  ].map(buildDriveReel),
   {
     id: 'vertical-retention-reel',
     group: 'portrait',
@@ -396,55 +629,67 @@ const PROJECTS_DATA = [
     title: 'Vertical Retention Edit',
     primaryCategory: 'Social Content',
     categories: ['social-content', 'motion-design'],
-    productionMethod: 'Manual Production',
-    projectType: 'Client Work',
-    year: '2025',
-    role: 'Short-Form Video Editor',
-    thumbnail: 'images/projects/portrait-social.svg',
+    thumbnail: 'images/thumbs/18bSgqkmZ3l6eqXTrH47I4e4-aTDeCWX5.jpg',
     mediaType: 'iframe',
-    embedUrl: 'https://drive.google.com/file/d/18bSgqkmZ3l6eqXTrH47I4e4-aTDeCWX5/preview',
-    overview: 'Short-form retention edit crafted with strong opening framing, crisp captions, and purposeful pacing.',
-    objective: 'Hold viewer attention across mobile vertical feeds.',
-    contribution: 'Hook structuring, caption styling, B-roll layering, and SFX pacing.',
-    approach: 'Used clear focal framing and rhythmic visual resets.',
-    breakdown: {
-      manual: 'Short-form editing, kinetic captions, and sound effects.'
-    },
-    tools: ['Adobe Premiere Pro', 'After Effects'],
-    deliverables: ['9:16 vertical short master']
+    embedUrl: 'https://drive.google.com/file/d/18bSgqkmZ3l6eqXTrH47I4e4-aTDeCWX5/preview'
   },
-
-  // -- 1:1 SQUARE PROJECTS --
-  {
-    id: 'square-campaign-visual',
-    group: 'square',
-    format: '1:1',
-    isVideo: false,
-    title: 'Square Campaign Visual System',
-    primaryCategory: 'Graphic Design',
-    categories: ['graphic-design', 'advertisements'],
-    productionMethod: 'Manual Production',
-    projectType: 'Concept Project',
-    year: '2025',
-    role: 'Visual & Brand Designer',
-    thumbnail: 'images/projects/square-design.svg',
-    mediaType: 'gallery',
-    gallery: [
-      {
-        src: 'images/projects/square-design.svg',
-        caption: '1:1 Square Feed Visual Architecture & Typography Hierarchy'
-      }
-    ],
-    overview: 'Square 1:1 campaign creative system built for feed carousels, paid social placements, and digital brand launches.',
-    objective: 'Deliver balanced, mobile-legible static designs that maintain strong visual contrast on small screens.',
-    contribution: 'Layout grid architecture, typography hierarchy, color balancing, and asset preparation.',
-    approach: 'Paired high-contrast typographic blocks with disciplined negative space.',
-    breakdown: {
-      manual: 'Vector layout design and typography composition.'
+  // -- CORP FUN 9:16 REELS (VERY LAST IN PORTRAIT SECTION AFTER SEE MORE) --
+  ...[
+    {
+      id: 'corp-fun-badminton',
+      title: 'Badminton Match — Corp Fun',
+      primaryCategory: 'Corporate Films',
+      categories: ['corporate', 'social-content'],
+      thumbnail: 'images/thumbs/1snOOoZGi4OadLcDLpmnKROEJqZeU7W40.jpg',
+      driveId: '1snOOoZGi4OadLcDLpmnKROEJqZeU7W40',
+      overview: 'High-energy office badminton tournament recap capturing rally highlights and team camaraderie.'
     },
-    tools: ['Figma', 'Photoshop', 'Illustrator'],
-    deliverables: ['1:1 social creative system']
-  },
+    {
+      id: 'corp-fun-dating-tester',
+      title: 'Dating a Tester Ep 04 — Corp Fun',
+      primaryCategory: 'Corporate Films',
+      categories: ['corporate', 'social-content'],
+      thumbnail: 'images/thumbs/1VxrIuGPuZg9QZUVpaL40c5YutYG-ePOV.jpg',
+      driveId: '1VxrIuGPuZg9QZUVpaL40c5YutYG-ePOV',
+      overview: 'Playful workplace comedy reel capturing relatable tech-team humor and rhythmic reaction cuts.'
+    },
+    {
+      id: 'corp-fun-devil-circuit',
+      title: 'Devil\'s Circuit Challenge — Corp Fun',
+      primaryCategory: 'Corporate Films',
+      categories: ['corporate', 'social-content'],
+      thumbnail: 'images/thumbs/1-agpd5JKjYYm_SYgplP5oGGIPpmNeQ-x.jpg',
+      driveId: '1-agpd5JKjYYm_SYgplP5oGGIPpmNeQ-x',
+      overview: 'Action-packed team obstacle challenge highlight reel set to upbeat percussion and quick cuts.'
+    },
+    {
+      id: 'corp-fun-eod-ep06',
+      title: 'End of Day Ep 06 — Corp Fun',
+      primaryCategory: 'Corporate Films',
+      categories: ['corporate', 'social-content'],
+      thumbnail: 'images/thumbs/1efmbDQgeedGCZjyrtEGuPe8PCTrhCfCP.jpg',
+      driveId: '1efmbDQgeedGCZjyrtEGuPe8PCTrhCfCP',
+      overview: 'Candid end-of-day office banter and workplace culture short cut for employer branding.'
+    },
+    {
+      id: 'corp-fun-football',
+      title: 'Corporate Football — Corp Fun',
+      primaryCategory: 'Corporate Films',
+      categories: ['corporate', 'social-content'],
+      thumbnail: 'images/thumbs/1dxiA7pcZVHAXCDQk3KlEs7-6X-fjNUT5.jpg',
+      driveId: '1dxiA7pcZVHAXCDQk3KlEs7-6X-fjNUT5',
+      overview: 'Weekend corporate football match reel blending fast-cut match action and team celebration.'
+    },
+    {
+      id: 'corp-fun-tug-of-war',
+      title: 'Tug of War — Corp Fun',
+      primaryCategory: 'Corporate Films',
+      categories: ['corporate', 'social-content'],
+      thumbnail: 'images/thumbs/1pVL1VVDMvnB_T2tPmb2yRIiXZawrD-nX.jpg',
+      driveId: '1pVL1VVDMvnB_T2tPmb2yRIiXZawrD-nX',
+      overview: 'Team-building tug of war competition reel capturing competitive energy and crowd cheers.'
+    }
+  ].map(buildDriveReel),
 
   // -- ADAPTIVE GRAPHIC DESIGN GALLERY --
   {
@@ -456,65 +701,25 @@ const PROJECTS_DATA = [
     title: 'Graphic Design Collection',
     primaryCategory: 'Graphic Design',
     categories: ['graphic-design'],
-    productionMethod: 'Manual Production',
-    projectType: 'Personal Project',
-    year: '2025',
-    role: 'Visual & Graphic Designer',
-    thumbnail: 'images/projects/brand-design.svg',
-    mediaType: 'gallery',
-    gallery: [
+    thumbnail: 'images/thumbs/1QInkjGj3P4rmW08yl7CkBQ1SN0MQGqYz.jpg',
+    mediaType: 'documents',
+    overview: 'A self-initiated visual identity and campaign design system created for Orren, an audio hardware brand featuring metallic & matte-brown over-ear headphones, campaign key visuals, geometric monogram construction, curved acoustic wave graphics, and brand guidelines.',
+    howMade: 'Built custom circular brand mark geometry, charcoal-and-orange color hierarchy, modern grotesque typography scales, and product hero mockups across Figma, Illustrator, and Photoshop before structuring both Campaign Visual & Brand System and Orren Brand Guidelines (Edition 01).',
+    tools: ['Figma', 'Adobe Illustrator', 'Adobe Photoshop'],
+    deliverables: [
+      'Campaign Visual & Brand System presentation deck',
+      'Orren Brand Guidelines (Edition 01)'
+    ],
+    documents: [
       {
-        src: 'images/projects/brand-design.svg',
-        caption: 'Brand Visual System — Typography, Palette & Layout Grid'
+        title: 'Campaign Visual & Brand System',
+        embedUrl: 'https://drive.google.com/file/d/1QInkjGj3P4rmW08yl7CkBQ1SN0MQGqYz/preview'
       },
       {
-        src: 'images/intro-thumb.jpg',
-        caption: 'Minimalist Studio Thumbnail & Editorial Typography'
+        title: 'Orren Brand Guidelines',
+        embedUrl: 'https://drive.google.com/file/d/1tpz1EjAgAdgVVlhcvN-YXAvR2Td3ik4d/preview'
       }
-    ],
-    overview: 'Visual communication studies spanning campaign graphics, editorial thumbnails, and brand identity systems.',
-    objective: 'Establish clear typographic hierarchy and high-contrast visual legibility across static formats.',
-    contribution: 'Art direction, typography pairing, grid architecture, and digital exports.',
-    approach: 'Prioritized restrained accent colors, crisp alignment, and spacious layout rhythm.',
-    breakdown: {
-      manual: 'Custom vector grid construction and digital finishing.'
-    },
-    tools: ['Photoshop', 'Illustrator', 'Figma', 'Canva'],
-    deliverables: [
-      'Campaign creatives',
-      'Thumbnail visual templates'
     ]
-  },
-  {
-    id: 'editorial-poster-series',
-    group: 'design',
-    designSpan: 'tall',
-    format: '4:5',
-    isVideo: false,
-    title: 'Editorial Poster & Art Direction',
-    primaryCategory: 'Graphic Design',
-    categories: ['graphic-design', 'advertisements'],
-    productionMethod: 'Manual Production',
-    projectType: 'Personal Project',
-    year: '2025',
-    role: 'Graphic Designer',
-    thumbnail: 'images/projects/poster-editorial.svg',
-    mediaType: 'gallery',
-    gallery: [
-      {
-        src: 'images/projects/poster-editorial.svg',
-        caption: '4:5 Portrait Poster Study — Bold Swiss-Inspired Typography'
-      }
-    ],
-    overview: 'Portrait-format editorial poster exploration combining bold Swiss-inspired typography with high-contrast framing.',
-    objective: 'Create high-impact print and digital poster compositions with immediate visual punch.',
-    contribution: 'Typographic grid design, color blocking, and vector composition.',
-    approach: 'Anchored the layout with strong geometric type blocks and minimal accent motifs.',
-    breakdown: {
-      manual: 'Vector poster composition in Illustrator and Photoshop.'
-    },
-    tools: ['Illustrator', 'Photoshop', 'Figma'],
-    deliverables: ['4:5 editorial poster layout']
   },
   {
     id: 'studio-thumbnail-direction',
@@ -525,10 +730,6 @@ const PROJECTS_DATA = [
     title: 'Showreel Thumbnail & Visual Identity',
     primaryCategory: 'Graphic Design',
     categories: ['graphic-design', 'social-content'],
-    productionMethod: 'Hybrid Production',
-    projectType: 'Personal Project',
-    year: '2026',
-    role: 'Creative Director & Designer',
     thumbnail: 'images/intro-thumb.jpg',
     mediaType: 'gallery',
     gallery: [
@@ -536,39 +737,42 @@ const PROJECTS_DATA = [
         src: 'images/intro-thumb.jpg',
         caption: '16:9 Minimalist Studio Thumbnail Design'
       }
-    ],
-    overview: 'Minimalist studio-lit thumbnail visual designed for clean hierarchy, instant readability, and balanced interactive overlay framing.',
-    objective: 'Create a bright, refined thumbnail contrast point within a dark editorial portfolio experience.',
-    contribution: 'Concept direction, typographic layout planning, and art direction.',
-    approach: 'Positioned headline and role metadata cleanly away from the central interactive focal zone.',
-    breakdown: {
-      manual: 'Layout specification and interactive overlay styling.',
-      ai: 'Studio lighting and clean typographic render direction.'
-    },
-    tools: ['Figma', 'Photoshop'],
-    deliverables: ['16:9 custom intro thumbnail']
+    ]
   }
 ];
 
 let activeCategory = 'all';
+let landscapeExpanded = false;
+let portraitExpanded = false;
 let currentGalleryList = [];
 let currentLightboxIdx = 0;
+let activeLocalizationPlayer = null;
 
-function pauseShowreelIfPlaying() {
-  const player = document.getElementById('work-showreel-player');
-  const stage = document.getElementById('work-showreel-stage');
-  const poster = document.getElementById('work-showreel-poster');
-  const resetBtn = document.getElementById('work-showreel-reset');
-  const statusEl = document.getElementById('work-showreel-status');
-  if (!player || !stage || stage.hidden) return;
-  stage.innerHTML = '';
-  stage.hidden = true;
-  if (poster) poster.hidden = false;
-  if (resetBtn) resetBtn.hidden = true;
-  if (statusEl) statusEl.textContent = '16:9 Creative Showreel';
+function destroyLocalizationPlayer() {
+  if (activeLocalizationPlayer) {
+    activeLocalizationPlayer.destroy();
+    activeLocalizationPlayer = null;
+  }
 }
 
-function createEditorialCardHtml(project, extraClass = '') {
+function pauseShowreelIfPlaying() {
+  ['work-showreel-player', 'intro-player'].forEach(prefixId => {
+    const isHome = prefixId === 'intro-player';
+    const player = document.getElementById(prefixId);
+    const stage = document.getElementById(isHome ? 'intro-stage' : 'work-showreel-stage');
+    const poster = document.getElementById(isHome ? 'intro-poster' : 'work-showreel-poster');
+    const resetBtn = document.getElementById(isHome ? 'intro-reset-btn' : 'work-showreel-reset');
+    const statusEl = document.getElementById(isHome ? 'intro-status' : 'work-showreel-status');
+    if (!player || !stage || stage.hidden) return;
+    stage.innerHTML = '';
+    stage.hidden = true;
+    if (poster) poster.hidden = false;
+    if (resetBtn) resetBtn.hidden = true;
+    if (statusEl) statusEl.textContent = isHome ? '16:9 Cinematic Player' : '16:9 Creative Showreel';
+  });
+}
+
+function createEditorialCardHtml(project, extraClass = '', isFeatured = false) {
   const ratioClass = project.format === '9:16'
     ? 'thumb-ratio-portrait'
     : project.format === '1:1'
@@ -581,14 +785,19 @@ function createEditorialCardHtml(project, extraClass = '') {
     ? 'design-span-wide'
     : project.designSpan === 'tall'
       ? 'design-span-tall'
-      : '';
+      : project.designSpan === 'standard'
+        ? 'design-span-standard'
+        : '';
+
+  const targetId = project.projectId || project.id;
+  const thumbSrc = (isFeatured && project.featuredThumbnail) ? project.featuredThumbnail : project.thumbnail;
 
   return `
     <article class="editorial-card ${extraClass} ${spanClass}" role="button" tabindex="0"
-      onclick="openWorkProject('${project.id}')"
-      onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openWorkProject('${project.id}');}">
+      onclick="openWorkProject('${targetId}', ${isFeatured ? 'true' : 'false'})"
+      onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openWorkProject('${targetId}', ${isFeatured ? 'true' : 'false'});}">
       <div class="editorial-thumb ${ratioClass}">
-        <img src="${project.thumbnail}" alt="${project.title}" loading="lazy" />
+        <img src="${thumbSrc}" alt="${project.title}" loading="lazy" />
         ${project.isVideo ? `
           <span class="editorial-play" aria-hidden="true">
             <svg viewBox="0 0 24 24" width="18" height="18">
@@ -601,7 +810,6 @@ function createEditorialCardHtml(project, extraClass = '') {
           <h3 class="editorial-title">${project.title}</h3>
           <div class="editorial-sub">
             <span>${project.primaryCategory}</span>
-            ${project.year ? `<span class="editorial-sep">&middot;</span><span>${project.year}</span>` : ''}
           </div>
         </div>
         <span class="editorial-arrow" aria-hidden="true">&rarr;</span>
@@ -610,6 +818,33 @@ function createEditorialCardHtml(project, extraClass = '') {
   `;
 }
 
+const FEATURED_EXTRA_PROJECTS = [
+  {
+    projectId: 'agentic-creative-pipeline',
+    format: '16:9',
+    isVideo: true,
+    title: 'Intelligent Production Workflow',
+    primaryCategory: 'Creative Automation',
+    thumbnail: 'images/projects/creative-tech-intro-thumb.png'
+  },
+  {
+    projectId: 'motivational-montage',
+    format: '16:9',
+    isVideo: true,
+    title: 'High-Impact Story Montage',
+    primaryCategory: 'Advertisements',
+    thumbnail: 'images/thumbs/1gx25MkEQBSAN6IsVEDlKXGbiAdWEG-Xu.jpg'
+  },
+  {
+    projectId: 'graphic-design-collection',
+    format: '16:9',
+    isVideo: false,
+    title: 'Campaign Visual & Brand System',
+    primaryCategory: 'Brand & Graphic Design',
+    thumbnail: 'images/thumbs/1QInkjGj3P4rmW08yl7CkBQ1SN0MQGqYz.jpg'
+  }
+];
+
 function renderFeaturedEditorial() {
   const lead = PROJECTS_DATA.find(p => p.featuredSlot === 'lead');
   const side1 = PROJECTS_DATA.find(p => p.featuredSlot === 'side-1');
@@ -617,12 +852,30 @@ function renderFeaturedEditorial() {
 
   const leadEl = document.getElementById('featured-lead-slot');
   const sideEl = document.getElementById('featured-side-slot');
+  const extraEl = document.getElementById('featured-extra-slot');
   if (leadEl && lead) {
-    leadEl.innerHTML = createEditorialCardHtml(lead, 'featured-lead-card');
+    leadEl.innerHTML = createEditorialCardHtml(lead, 'featured-lead-card', true);
   }
   if (sideEl) {
-    sideEl.innerHTML = [side1, side2].filter(Boolean).map(p => createEditorialCardHtml(p, 'featured-side-card')).join('');
+    sideEl.innerHTML = [side1, side2].filter(Boolean).map(p => createEditorialCardHtml(p, 'featured-side-card', true)).join('');
   }
+  if (extraEl) {
+    extraEl.innerHTML = FEATURED_EXTRA_PROJECTS.map(p => createEditorialCardHtml(p, 'featured-extra-card', true)).join('');
+  }
+}
+
+function getLandscapeInitialLimit() {
+  const w = window.innerWidth;
+  if (w <= 640) return 3;
+  if (w <= 1024) return 4;
+  return 6;
+}
+
+function getPortraitInitialLimit() {
+  const w = window.innerWidth;
+  if (w <= 640) return 4;
+  if (w <= 1024) return 6;
+  return 10;
 }
 
 function renderGroupedGalleries(category) {
@@ -633,7 +886,6 @@ function renderGroupedGalleries(category) {
   const groups = [
     { key: 'landscape', sectionId: 'gallery-landscape', gridId: 'grid-landscape' },
     { key: 'portrait', sectionId: 'gallery-portrait', gridId: 'grid-portrait' },
-    { key: 'square', sectionId: 'gallery-square', gridId: 'grid-square' },
     { key: 'design', sectionId: 'gallery-design', gridId: 'grid-design' }
   ];
 
@@ -646,30 +898,96 @@ function renderGroupedGalleries(category) {
     if (!items.length) {
       section.hidden = true;
       grid.innerHTML = '';
+      if (g.key === 'landscape') {
+        const moreWrap = document.getElementById('landscape-more-wrap');
+        if (moreWrap) moreWrap.hidden = true;
+      }
+      if (g.key === 'portrait') {
+        const moreWrap = document.getElementById('portrait-more-wrap');
+        if (moreWrap) moreWrap.hidden = true;
+      }
       return;
     }
 
     section.hidden = false;
-    grid.innerHTML = items.map(p => createEditorialCardHtml(p)).join('');
+    // Place non-featured works first in Explore My Work, and push Featured works below
+    const orderedItems = [
+      ...items.filter(p => !FEATURED_PROJECT_IDS.has(p.id)),
+      ...items.filter(p => FEATURED_PROJECT_IDS.has(p.id))
+    ];
+    let visibleItems = orderedItems;
+    if (g.key === 'landscape') {
+      const limit = getLandscapeInitialLimit();
+      const hasMore = orderedItems.length > limit;
+      visibleItems = landscapeExpanded ? orderedItems : orderedItems.slice(0, limit);
+      const moreWrap = document.getElementById('landscape-more-wrap');
+      const moreBtn = document.getElementById('landscape-more-btn');
+      if (moreWrap && moreBtn) {
+        moreWrap.hidden = !hasMore;
+        moreBtn.textContent = landscapeExpanded ? 'Show less' : 'See more';
+      }
+    } else if (g.key === 'portrait') {
+      const limit = getPortraitInitialLimit();
+      const hasMore = orderedItems.length > limit;
+      visibleItems = portraitExpanded ? orderedItems : orderedItems.slice(0, limit);
+      const moreWrap = document.getElementById('portrait-more-wrap');
+      const moreBtn = document.getElementById('portrait-more-btn');
+      if (moreWrap && moreBtn) {
+        moreWrap.hidden = !hasMore;
+        moreBtn.textContent = portraitExpanded ? 'Show less' : 'See more';
+      }
+    }
+
+    grid.innerHTML = visibleItems.map(p => createEditorialCardHtml(p)).join('');
   });
 
-  // Hide square+design wrapper if both are empty
-  const squareDesignWrap = document.getElementById('gallery-square-design-wrap');
-  const squareSec = document.getElementById('gallery-square');
+  // Hide graphic design wrapper if empty
+  const designWrap = document.getElementById('gallery-square-design-wrap');
   const designSec = document.getElementById('gallery-design');
-  if (squareDesignWrap && squareSec && designSec) {
-    squareDesignWrap.hidden = squareSec.hidden && designSec.hidden;
+  if (designWrap && designSec) {
+    designWrap.hidden = designSec.hidden;
   }
 }
 
 function initWorkFilters() {
   const filterBtns = document.querySelectorAll('.work-filter-btn');
+  const landscapeMoreBtn = document.getElementById('landscape-more-btn');
+  const moreBtn = document.getElementById('portrait-more-btn');
+
+  if (landscapeMoreBtn) {
+    landscapeMoreBtn.addEventListener('click', () => {
+      landscapeExpanded = !landscapeExpanded;
+      renderGroupedGalleries(activeCategory);
+    });
+  }
+
+  if (moreBtn) {
+    moreBtn.addEventListener('click', () => {
+      portraitExpanded = !portraitExpanded;
+      renderGroupedGalleries(activeCategory);
+    });
+  }
+
+  let lastViewportWidth = window.innerWidth;
+  let resizeTimer;
+  window.addEventListener('resize', () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(() => {
+      const nextWidth = window.innerWidth;
+      if (nextWidth === lastViewportWidth) return;
+      lastViewportWidth = nextWidth;
+      if (!landscapeExpanded || !portraitExpanded) renderGroupedGalleries(activeCategory);
+    }, 180);
+  });
+
   if (!filterBtns.length) return;
 
   filterBtns.forEach(btn => {
     btn.addEventListener('click', () => {
       const cat = btn.dataset.category || 'all';
       activeCategory = cat;
+      landscapeExpanded = false;
+      portraitExpanded = false;
       filterBtns.forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
       renderGroupedGalleries(cat);
@@ -776,9 +1094,20 @@ function renderModalMedia(project, langIdx = 0) {
       </div>
     `;
   } else if (project.mediaType === 'localization' && project.languages?.length) {
+    destroyLocalizationPlayer();
+
+    if (typeof window.SyncLocalizationPlayer === 'function' && window.LOCALIZATION_CONFIG) {
+      stage.innerHTML = `<div id="sync-localization-mount"></div>`;
+      const mountEl = document.getElementById('sync-localization-mount');
+      if (mountEl) {
+        activeLocalizationPlayer = new window.SyncLocalizationPlayer(mountEl, window.LOCALIZATION_CONFIG);
+      }
+      return;
+    }
+
     const lang = project.languages[langIdx] || project.languages[0];
     let innerMedia = '';
-    if (lang.embedType === 'video') {
+    if (lang.embedType === 'video' || (lang.src && lang.src.endsWith('.mp4'))) {
       innerMedia = `<video src="${lang.src}" poster="${lang.poster || ''}" controls playsinline preload="metadata"></video>`;
     } else {
       innerMedia = `<img src="${lang.src}" alt="${project.title} — ${lang.name}" onclick="openLightbox([{src:'${lang.src}', caption:'${project.title} — ${lang.name}'}], 0)" class="lightbox-trigger" />`;
@@ -808,6 +1137,22 @@ function renderModalMedia(project, langIdx = 0) {
         `).join('')}
       </div>
     `;
+  } else if (project.mediaType === 'documents' && project.documents?.length) {
+    const activeDoc = project.documents[langIdx] || project.documents[0];
+    stage.innerHTML = `
+      <div class="doc-switcher" role="tablist" aria-label="Brand design documents">
+        ${project.documents.map((doc, idx) => `
+          <button type="button" role="tab" aria-selected="${idx === langIdx ? 'true' : 'false'}"
+            class="doc-btn ${idx === langIdx ? 'active' : ''}"
+            onclick="switchProjectLanguage('${project.id}', ${idx})">
+            ${doc.title}
+          </button>
+        `).join('')}
+      </div>
+      <div class="detail-media-box detail-media-landscape">
+        <iframe src="${activeDoc.embedUrl}" title="${activeDoc.title}" allow="autoplay; fullscreen" allowfullscreen></iframe>
+      </div>
+    `;
   }
 }
 
@@ -816,31 +1161,57 @@ function switchProjectLanguage(projectId, langIdx) {
   if (project) renderModalMedia(project, langIdx);
 }
 
-function openWorkProject(projectId) {
+function openWorkProject(projectId, showDetails = false) {
   pauseShowreelIfPlaying();
+  destroyLocalizationPlayer();
 
   const project = PROJECTS_DATA.find(p => p.id === projectId);
   const modal = document.getElementById('work-project-modal');
   const content = document.getElementById('work-detail-content');
   if (!project || !modal || !content) return;
 
-  const infoItems = [
-    { label: 'Category', value: project.categories.map(c => CATEGORY_LABELS[c] || c).join(' · ') },
-    { label: 'Project Type', value: project.projectType },
-    { label: 'Production Method', value: project.productionMethod },
-    project.duration ? { label: 'Duration', value: project.duration } : null,
-    project.year ? { label: 'Year', value: project.year } : null,
-    project.role ? { label: 'Role', value: project.role } : null
-  ].filter(Boolean);
+  const howItWasMade = project.howMade
+    || (project.breakdown && [project.breakdown.manual, project.breakdown.ai].filter(Boolean).join(' '))
+    || project.approach
+    || '';
 
-  const hasBreakdown = project.breakdown && (project.breakdown.manual || project.breakdown.ai);
-  const related = PROJECTS_DATA.filter(
-    p => p.id !== project.id && p.categories.some(c => project.categories.includes(c))
-  ).slice(0, 3);
+  const detailsMarkup = showDetails ? `
+    <div class="detail-sections-grid">
+      ${project.overview ? `
+        <section class="detail-block">
+          <h3>What This Work Is</h3>
+          <p>${project.overview}</p>
+        </section>` : ''}
+      ${howItWasMade ? `
+        <section class="detail-block">
+          <h3>How It Was Made</h3>
+          <p>${howItWasMade}</p>
+        </section>` : ''}
+    </div>
+
+    ${(project.tools?.length || project.deliverables?.length) ? `
+      <div class="detail-bottom-split">
+        ${project.tools?.length ? `
+          <section class="detail-block">
+            <h3>Tools Used</h3>
+            <div class="detail-tools-list">
+              ${project.tools.map(t => `<span class="detail-tool-chip">${t}</span>`).join('')}
+            </div>
+          </section>` : ''}
+
+        ${project.deliverables?.length ? `
+          <section class="detail-block">
+            <h3>Deliverables</h3>
+            <ul class="detail-deliverables">
+              ${project.deliverables.map(d => `<li>${d}</li>`).join('')}
+            </ul>
+          </section>` : ''}
+      </div>` : ''}
+  ` : '';
 
   content.innerHTML = `
     <div class="detail-header">
-      <div class="detail-subline">${project.primaryCategory}${project.year ? ` &middot; ${project.year}` : ''} &middot; ${project.format}</div>
+      <div class="detail-subline">${project.primaryCategory} &middot; ${project.playerFormat || project.format}</div>
       <h2 class="detail-title" id="work-modal-title">${project.title}</h2>
       <div class="detail-header-actions">
         <button type="button" class="detail-fs-btn" onclick="fullscreenDetailStage()">Fullscreen View</button>
@@ -848,89 +1219,7 @@ function openWorkProject(projectId) {
     </div>
 
     <div class="detail-media-wrap" id="detail-media-stage"></div>
-
-    <div class="detail-info-grid">
-      ${infoItems.map(item => `
-        <div class="detail-info-cell">
-          <span class="detail-info-label">${item.label}</span>
-          <span class="detail-info-val">${item.value}</span>
-        </div>
-      `).join('')}
-    </div>
-
-    <div class="detail-sections-grid">
-      ${project.overview ? `
-        <section class="detail-block">
-          <h3>Overview</h3>
-          <p>${project.overview}</p>
-        </section>` : ''}
-      ${project.objective ? `
-        <section class="detail-block">
-          <h3>Creative Objective</h3>
-          <p>${project.objective}</p>
-        </section>` : ''}
-      ${project.contribution ? `
-        <section class="detail-block">
-          <h3>My Contribution</h3>
-          <p>${project.contribution}</p>
-        </section>` : ''}
-      ${project.approach ? `
-        <section class="detail-block">
-          <h3>Creative Approach</h3>
-          <p>${project.approach}</p>
-        </section>` : ''}
-    </div>
-
-    ${hasBreakdown ? `
-      <section class="detail-block detail-block-full">
-        <h3>Production Breakdown</h3>
-        <div class="breakdown-grid">
-          ${project.breakdown.manual ? `
-            <div class="breakdown-card">
-              <span class="breakdown-label">Manual Production</span>
-              <p>${project.breakdown.manual}</p>
-            </div>` : ''}
-          ${project.breakdown.ai ? `
-            <div class="breakdown-card">
-              <span class="breakdown-label">AI-Assisted Production</span>
-              <p>${project.breakdown.ai}</p>
-            </div>` : ''}
-        </div>
-      </section>` : ''}
-
-    <div class="detail-bottom-split">
-      ${project.tools?.length ? `
-        <section class="detail-block">
-          <h3>Tools &amp; Technologies</h3>
-          <div class="detail-tools-list">
-            ${project.tools.map(t => `<span class="detail-tool-chip">${t}</span>`).join('')}
-          </div>
-        </section>` : ''}
-
-      ${project.deliverables?.length ? `
-        <section class="detail-block">
-          <h3>Deliverables</h3>
-          <ul class="detail-deliverables">
-            ${project.deliverables.map(d => `<li>${d}</li>`).join('')}
-          </ul>
-        </section>` : ''}
-    </div>
-
-    ${related.length ? `
-      <section class="detail-block detail-block-full detail-related">
-        <h3>Related Work</h3>
-        <div class="related-grid">
-          ${related.map(r => `
-            <button type="button" class="related-card" onclick="openWorkProject('${r.id}')">
-              <img src="${r.thumbnail}" alt="${r.title}" />
-              <div>
-                <span class="related-cat">${r.primaryCategory} &middot; ${r.format}</span>
-                <strong>${r.title}</strong>
-              </div>
-            </button>
-          `).join('')}
-        </div>
-      </section>` : ''}
+    ${detailsMarkup}
   `;
 
   renderModalMedia(project, 0);
@@ -940,6 +1229,7 @@ function openWorkProject(projectId) {
 }
 
 function closeWorkProject() {
+  destroyLocalizationPlayer();
   const modal = document.getElementById('work-project-modal');
   const stage = document.getElementById('detail-media-stage');
   if (stage) {
@@ -955,7 +1245,7 @@ function closeWorkProject() {
 function fullscreenDetailStage() {
   const stage = document.getElementById('detail-media-stage');
   if (!stage) return;
-  const target = stage.querySelector('.detail-media-box') || stage;
+  const target = stage.querySelector('#sync-player') || stage.querySelector('.detail-media-box') || stage;
   if (!document.fullscreenElement && !document.webkitFullscreenElement) {
     if (target.requestFullscreen) target.requestFullscreen();
     else if (target.webkitRequestFullscreen) target.webkitRequestFullscreen();
@@ -973,6 +1263,7 @@ function openLightbox(items, startIdx = 0) {
   currentLightboxIdx = startIdx;
   updateLightboxView();
   lb.hidden = false;
+  document.body.style.overflow = 'hidden';
 }
 
 function openProjectGalleryLightbox(projectId, idx) {
@@ -998,7 +1289,13 @@ function stepLightbox(dir) {
 
 function closeLightbox() {
   const lb = document.getElementById('work-lightbox');
+  const img = document.getElementById('lightbox-img');
+  if (img) img.removeAttribute('src');
   if (lb) lb.hidden = true;
+  const modal = document.getElementById('work-project-modal');
+  if (!modal || modal.hidden) {
+    document.body.style.overflow = '';
+  }
 }
 
 document.addEventListener('keydown', e => {
@@ -1017,4 +1314,9 @@ document.addEventListener('DOMContentLoaded', () => {
   renderFeaturedEditorial();
   renderGroupedGalleries('all');
   initWorkFilters();
+
+  const targetProject = new URLSearchParams(window.location.search).get('project');
+  if (targetProject && PROJECTS_DATA.some(p => p.id === targetProject)) {
+    openWorkProject(targetProject, window.location.hash === '#work-featured');
+  }
 });

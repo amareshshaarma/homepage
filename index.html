@@ -11,6 +11,7 @@
     href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;700;900&family=Syne:wght@400;500;700&display=swap"
     rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="works.css" />
 </head>
 
 <body>
@@ -252,7 +253,7 @@
           technologies to create compelling visual experiences.</p>
       </div>
       <div class="hero-actions">
-        <a href="#featured-projects" class="btn-yellow">Explore My Work</a>
+        <a href="works.html" class="btn-yellow">Explore My Work</a>
         <a href="#intro-video" class="btn-outline">Watch My Introduction</a>
       </div>
     </div>
@@ -410,25 +411,29 @@
         <p class="sec-lead">A curated selection of my work across corporate filmmaking, motion design, generative AI,
           brand communication, and creative production.</p>
       </div>
+      <a href="works.html" class="btn-yellow">Explore Full Work Archive &rarr;</a>
     </div>
 
-    <div class="project-filters" role="tablist" aria-label="Filter featured projects by category">
-      <button type="button" class="filter-chip active" data-category="all">All Projects</button>
-      <button type="button" class="filter-chip" data-category="corporate">Corporate Films &amp; Employer
-        Branding</button>
-      <button type="button" class="filter-chip" data-category="ai-film">AI Filmmaking &amp; Generative Video</button>
-      <button type="button" class="filter-chip" data-category="motion">Motion Graphics &amp; Explainers</button>
-      <button type="button" class="filter-chip" data-category="brand">Brand &amp; Graphic Design</button>
-      <button type="button" class="filter-chip" data-category="localization">AI Localization &amp; Voice
-        Production</button>
-      <button type="button" class="filter-chip" data-category="automation">Creative Automation</button>
+    <div class="project-filters" aria-label="Featured work categories">
+      <span class="project-keyword">Corporate Films &amp; Employer Branding</span>
+      <span class="project-keyword">Motion Graphics &amp; Explainers</span>
+      <span class="project-keyword">Brand &amp; Graphic Design</span>
+      <span class="project-keyword">AI Localization &amp; Voice Production</span>
+      <span class="project-keyword">Creative Automation</span>
     </div>
 
     <div class="project-grid" id="project-grid">
-      <article class="project-card" data-category="corporate">
+      <article class="project-card" role="button" tabindex="0" data-category="corporate"
+        onclick="openWorkProject('corporate-brand-film', true)"
+        onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openWorkProject('corporate-brand-film', true);}">
         <div class="project-thumb">
           <img src="images/projects/corporate-film.svg" alt="Corporate Films &amp; Employer Branding project thumbnail"
             width="800" height="450" loading="lazy" />
+          <span class="project-play" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="18" height="18">
+              <polygon points="8.2,5.5 18.8,12 8.2,18.5" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
+            </svg>
+          </span>
         </div>
         <div class="project-body">
           <span class="project-cat">Corporate Films &amp; Employer Branding</span>
@@ -438,23 +443,37 @@
         </div>
       </article>
 
-      <article class="project-card" data-category="ai-film">
+      <article class="project-card" role="button" tabindex="0" data-category="ai-film"
+        onclick="openWorkProject('frnd-story-wild-boardroom', true)"
+        onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openWorkProject('frnd-story-wild-boardroom', true);}">
         <div class="project-thumb">
-          <img src="images/projects/ai-filmmaking.svg" alt="AI Filmmaking &amp; Generative Video project thumbnail"
+          <img src="images/projects/ai-filmmaking.svg" alt="AI Storytelling &amp; Generative Reels project thumbnail"
             width="800" height="450" loading="lazy" />
+          <span class="project-play" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="18" height="18">
+              <polygon points="8.2,5.5 18.8,12 8.2,18.5" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
+            </svg>
+          </span>
         </div>
         <div class="project-body">
-          <span class="project-cat">AI Filmmaking &amp; Generative Video</span>
-          <h3 class="project-title">AI Cinematic Concept Reel</h3>
+          <span class="project-cat">AI Storytelling &amp; Vertical Cinema</span>
+          <h3 class="project-title">AI Narrative Character Reels</h3>
           <p class="project-desc">AI-powered cinematic storytelling combining consistent character direction, generative
             video synthesis, and editorial post-production.</p>
         </div>
       </article>
 
-      <article class="project-card" data-category="motion">
+      <article class="project-card" role="button" tabindex="0" data-category="motion"
+        onclick="openWorkProject('tech-review-edit', true)"
+        onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openWorkProject('tech-review-edit', true);}">
         <div class="project-thumb">
           <img src="images/projects/motion-explainer.svg" alt="Motion Graphics &amp; Explainers project thumbnail"
             width="800" height="450" loading="lazy" />
+          <span class="project-play" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="18" height="18">
+              <polygon points="8.2,5.5 18.8,12 8.2,18.5" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
+            </svg>
+          </span>
         </div>
         <div class="project-body">
           <span class="project-cat">Motion Graphics &amp; Explainers</span>
@@ -464,7 +483,9 @@
         </div>
       </article>
 
-      <article class="project-card" data-category="brand">
+      <article class="project-card" role="button" tabindex="0" data-category="brand"
+        onclick="openWorkProject('graphic-design-collection', true)"
+        onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openWorkProject('graphic-design-collection', true);}">
         <div class="project-thumb">
           <img src="images/projects/brand-design.svg" alt="Brand &amp; Graphic Design project thumbnail" width="800"
             height="450" loading="lazy" />
@@ -478,10 +499,17 @@
         </div>
       </article>
 
-      <article class="project-card" data-category="localization">
+      <article class="project-card" role="button" tabindex="0" data-category="localization"
+        onclick="openWorkProject('multilingual-ai-video', true)"
+        onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openWorkProject('multilingual-ai-video', true);}">
         <div class="project-thumb">
           <img src="images/projects/ai-localization.svg" alt="AI Localization &amp; Voice Production project thumbnail"
             width="800" height="450" loading="lazy" />
+          <span class="project-play" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="18" height="18">
+              <polygon points="8.2,5.5 18.8,12 8.2,18.5" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
+            </svg>
+          </span>
         </div>
         <div class="project-body">
           <span class="project-cat">AI Localization &amp; Voice Production</span>
@@ -491,10 +519,17 @@
         </div>
       </article>
 
-      <article class="project-card" data-category="automation">
+      <article class="project-card" role="button" tabindex="0" data-category="automation"
+        onclick="openWorkProject('agentic-creative-pipeline', true)"
+        onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openWorkProject('agentic-creative-pipeline', true);}">
         <div class="project-thumb">
           <img src="images/projects/creative-automation.svg" alt="Creative Automation project thumbnail" width="800"
             height="450" loading="lazy" />
+          <span class="project-play" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="18" height="18">
+              <polygon points="8.2,5.5 18.8,12 8.2,18.5" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
+            </svg>
+          </span>
         </div>
         <div class="project-body">
           <span class="project-cat">Creative Automation</span>
@@ -1001,7 +1036,36 @@
     </div>
   </footer>
 
+  <!-- PROJECT PLAYBACK & DETAIL MODAL -->
+  <div class="site-modal work-detail-modal" id="work-project-modal" hidden role="dialog" aria-modal="true"
+    aria-labelledby="work-modal-title">
+    <div class="site-modal-backdrop" onclick="closeWorkProject()"></div>
+    <div class="site-modal-panel work-detail-panel">
+      <button type="button" class="site-modal-close" onclick="closeWorkProject()"
+        aria-label="Close project">&#10005;</button>
+      <div id="work-detail-content"></div>
+    </div>
+  </div>
+
+  <!-- IMAGE LIGHTBOX -->
+  <div class="work-lightbox" id="work-lightbox" hidden role="dialog" aria-modal="true" aria-label="Image viewer">
+    <div class="work-lightbox-backdrop" onclick="closeLightbox()"></div>
+    <button type="button" class="work-lightbox-close" onclick="closeLightbox()"
+      aria-label="Close image viewer">&#10005;</button>
+    <button type="button" class="work-lightbox-nav work-lightbox-prev" onclick="stepLightbox(-1)"
+      aria-label="Previous image">&#8592;</button>
+    <figure class="work-lightbox-figure">
+      <img id="lightbox-img" alt="" />
+      <figcaption id="lightbox-caption"></figcaption>
+    </figure>
+    <button type="button" class="work-lightbox-nav work-lightbox-next" onclick="stepLightbox(1)"
+      aria-label="Next image">&#8594;</button>
+  </div>
+
   <script src="script.js"></script>
+  <script src="localization-config.js"></script>
+  <script src="localization-player.js"></script>
+  <script src="works.js"></script>
 </body>
 
 </html>

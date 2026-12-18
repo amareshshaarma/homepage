@@ -59,9 +59,11 @@
   transition: border-color 0.2s ease, transform 0.2s ease;
 }
 
-.shop-card:hover {
-  border-color: var(--yellow);
-  transform: translateY(-4px);
+@media (hover: hover) and (pointer: fine) {
+  .shop-card:hover {
+    border-color: var(--yellow);
+    transform: translateY(-4px);
+  }
 }
 
 .shop-card-title {

@@ -66,7 +66,7 @@
       </div>
 
       <div class="intro-player" id="work-showreel-player"
-        data-embed-src="https://drive.google.com/file/d/1NtwN1hWp0Od_P8IbBXbVs0qtuuvrE2Cl/preview">
+        data-video-src="Videos/Amaresh%20Sharma%20homepage.mp4">
         <div class="intro-frame">
           <div class="intro-poster" id="work-showreel-poster">
             <img src="images/intro-thumb.jpg" alt="Amaresh Sharma — Creative Showreel Thumbnail" width="1280"
@@ -109,6 +109,7 @@
         <div class="featured-lead-col" id="featured-lead-slot"></div>
         <div class="featured-side-col" id="featured-side-slot"></div>
       </div>
+      <div class="featured-row-3" id="featured-extra-slot"></div>
     </section>
 
     <!-- 5. EXPLORE MY WORK & CATEGORY FILTERS -->
@@ -117,16 +118,15 @@
         <h2 class="sec-title">Explore My Work.</h2>
       </div>
 
-      <div class="work-filters" role="tablist" aria-label="Filter projects by category">
-        <button type="button" class="work-filter-btn active" data-category="all">All Work</button>
-        <button type="button" class="work-filter-btn" data-category="ai-filmmaking">AI Filmmaking</button>
-        <button type="button" class="work-filter-btn" data-category="corporate">Corporate Films</button>
-        <button type="button" class="work-filter-btn" data-category="motion-design">Motion Design</button>
-        <button type="button" class="work-filter-btn" data-category="advertisements">Advertisements</button>
-        <button type="button" class="work-filter-btn" data-category="social-content">Social Content</button>
-        <button type="button" class="work-filter-btn" data-category="graphic-design">Graphic Design</button>
-        <button type="button" class="work-filter-btn" data-category="ai-localization">AI Localization</button>
-        <button type="button" class="work-filter-btn" data-category="ai-workflows">AI Workflows</button>
+      <div class="work-filters" aria-label="Work focus keywords">
+        <span class="work-keyword">AI Filmmaking</span>
+        <span class="work-keyword">Corporate Films</span>
+        <span class="work-keyword">Motion Design</span>
+        <span class="work-keyword">Advertisements</span>
+        <span class="work-keyword">Social Content</span>
+        <span class="work-keyword">Graphic Design</span>
+        <span class="work-keyword">AI Localization</span>
+        <span class="work-keyword">AI Workflows</span>
       </div>
 
       <!-- 6. LANDSCAPE VIDEO GALLERY (16:9) -->
@@ -135,6 +135,9 @@
           <span class="gallery-group-label">Landscape Films &middot; 16:9</span>
         </div>
         <div class="grid-landscape" id="grid-landscape"></div>
+        <div class="gallery-more-wrap" id="landscape-more-wrap" hidden>
+          <button type="button" class="gallery-more-btn" id="landscape-more-btn">See more</button>
+        </div>
       </div>
 
       <!-- 7. PORTRAIT VIDEO GALLERY (9:16) -->
@@ -143,17 +146,13 @@
           <span class="gallery-group-label">Vertical Reels &middot; 9:16</span>
         </div>
         <div class="grid-portrait" id="grid-portrait"></div>
+        <div class="gallery-more-wrap" id="portrait-more-wrap" hidden>
+          <button type="button" class="gallery-more-btn" id="portrait-more-btn">See more</button>
+        </div>
       </div>
 
-      <!-- 8. SQUARE CONTENT & GRAPHIC DESIGN GALLERY -->
+      <!-- 8. GRAPHIC DESIGN GALLERY -->
       <div class="gallery-group-wrap" id="gallery-square-design-wrap">
-        <div class="gallery-group" id="gallery-square">
-          <div class="gallery-group-head">
-            <span class="gallery-group-label">Square Visuals &middot; 1:1</span>
-          </div>
-          <div class="grid-square" id="grid-square"></div>
-        </div>
-
         <div class="gallery-group" id="gallery-design">
           <div class="gallery-group-head">
             <span class="gallery-group-label">Graphic Design &amp; Art Direction</span>
@@ -215,7 +214,7 @@
     <button type="button" class="work-lightbox-nav work-lightbox-prev" onclick="stepLightbox(-1)"
       aria-label="Previous image">&#8592;</button>
     <figure class="work-lightbox-figure">
-      <img id="lightbox-img" src="" alt="" />
+      <img id="lightbox-img" alt="" />
       <figcaption id="lightbox-caption"></figcaption>
     </figure>
     <button type="button" class="work-lightbox-nav work-lightbox-next" onclick="stepLightbox(1)"
@@ -223,6 +222,8 @@
   </div>
 
   <script src="script.js"></script>
+  <script src="localization-config.js"></script>
+  <script src="localization-player.js"></script>
   <script src="works.js"></script>
 </body>
 

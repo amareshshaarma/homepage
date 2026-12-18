@@ -1,0 +1,4 @@
+# Keep large raw source videos local (compressed web-ready outputs live in Videos/localized/)
+Videos/localized-source/
+.DS_Store
+Thumbs.db
