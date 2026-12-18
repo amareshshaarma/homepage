@@ -1158,7 +1158,10 @@ function renderModalMedia(project, langIdx = 0) {
 
 function switchProjectLanguage(projectId, langIdx) {
   const project = PROJECTS_DATA.find(p => p.id === projectId);
-  if (project) renderModalMedia(project, langIdx);
+  if (project) {
+    renderModalMedia(project, langIdx);
+    observeDetailMediaEmbeds();
+  }
 }
 
 function openWorkProject(projectId, showDetails = false) {
@@ -1223,12 +1226,15 @@ function openWorkProject(projectId, showDetails = false) {
   `;
 
   renderModalMedia(project, 0);
+  observeDetailMediaEmbeds();
   modal.hidden = false;
   modal.scrollTop = 0;
   document.body.style.overflow = 'hidden';
+  requestAnimationFrame(fitDetailMediaEmbeds);
 }
 
 function closeWorkProject() {
+  destroyDetailMediaObserver();
   destroyLocalizationPlayer();
   const modal = document.getElementById('work-project-modal');
   const stage = document.getElementById('detail-media-stage');
@@ -1240,6 +1246,64 @@ function closeWorkProject() {
     modal.hidden = true;
     document.body.style.overflow = '';
   }
+}
+
+let detailMediaObserver = null;
+
+function destroyDetailMediaObserver() {
+  if (detailMediaObserver) {
+    detailMediaObserver.disconnect();
+    detailMediaObserver = null;
+  }
+}
+
+function fitDetailMediaEmbeds() {
+  const stage = document.getElementById('detail-media-stage');
+  if (!stage) return;
+  stage.querySelectorAll('.detail-media-box').forEach(box => {
+    const iframe = box.querySelector('iframe');
+    if (!iframe || (iframe.src && iframe.src.includes('instagram.com'))) return;
+    const boxW = box.clientWidth;
+    const boxH = box.clientHeight;
+    if (!boxW || !boxH) return;
+
+    const isPortrait = box.classList.contains('detail-media-portrait');
+    const minLogicalW = isPortrait ? 405 : 640;
+
+    if (boxW < minLogicalW) {
+      const scale = boxW / minLogicalW;
+      iframe.style.right = 'auto';
+      iframe.style.bottom = 'auto';
+      iframe.style.maxWidth = 'none';
+      iframe.style.maxHeight = 'none';
+      iframe.style.width = `${minLogicalW}px`;
+      iframe.style.height = `${(boxH / scale).toFixed(2)}px`;
+      iframe.style.transformOrigin = '0 0';
+      iframe.style.transform = `scale(${scale})`;
+    } else {
+      iframe.style.right = '';
+      iframe.style.bottom = '';
+      iframe.style.maxWidth = '';
+      iframe.style.maxHeight = '';
+      iframe.style.width = '';
+      iframe.style.height = '';
+      iframe.style.transformOrigin = '';
+      iframe.style.transform = '';
+    }
+  });
+}
+
+function observeDetailMediaEmbeds() {
+  destroyDetailMediaObserver();
+  const stage = document.getElementById('detail-media-stage');
+  if (!stage) return;
+  const boxes = stage.querySelectorAll('.detail-media-box');
+  if (!boxes.length) return;
+  if (typeof ResizeObserver === 'function') {
+    detailMediaObserver = new ResizeObserver(() => fitDetailMediaEmbeds());
+    boxes.forEach(box => detailMediaObserver.observe(box));
+  }
+  fitDetailMediaEmbeds();
 }
 
 function fullscreenDetailStage() {
@@ -1254,6 +1318,13 @@ function fullscreenDetailStage() {
     else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
   }
 }
+
+document.addEventListener('fullscreenchange', fitDetailMediaEmbeds);
+document.addEventListener('webkitfullscreenchange', fitDetailMediaEmbeds);
+window.addEventListener('resize', () => {
+  const modal = document.getElementById('work-project-modal');
+  if (modal && !modal.hidden) fitDetailMediaEmbeds();
+});
 
 // -- LIGHTBOX --
 function openLightbox(items, startIdx = 0) {
